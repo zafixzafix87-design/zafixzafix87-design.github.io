@@ -351,6 +351,7 @@ nav a:active{background:var(--tile2)}
     <div class="card"><h2>Ton Elo en partie rapide</h2><p class="mute" id="elosrc" style="margin:4px 0 0"></p><div class="fig"><svg id="elosvg" role="img" aria-label="Courbe d'Elo"></svg></div></div>
     <div class="card"><h2>Chapitres</h2><div id="pmods"></div></div>
     <div class="card"><h2>Par ouverture</h2><div id="optable"></div></div>
+    <div class="card" id="scard"></div>
     <div class="card" id="wcard"><div class="lhead"><span class="tile" style="--mc:#7c3aed"><svg viewBox="0 0 100 120" class="ti" aria-hidden="true"><use href="#flame"/></svg></span><div><p class="kicker">Écran d'accueil</p><h2>Ton widget iPhone</h2></div></div>
       <p class="mute">Ta série, ton Elo, et ce que tu as fait aujourd'hui (puzzle, vidéo, leçon, parties) directement sur ton écran d'accueil. Il passe par l'appli gratuite Scriptable.</p>
       <ol class="wsteps"><li>Installe <a href="https://apps.apple.com/fr/app/scriptable/id1405459188" target="_blank" rel="noopener">Scriptable</a> depuis l'App Store (gratuit).</li><li>Touche <b>Copier le script</b> ci-dessous.</li><li>Dans Scriptable, touche <b>+</b>, colle le script, puis touche le titre en haut et renomme-le exactement <b>Coach echecs</b>.</li><li>Sur ton écran d'accueil : appui long → <b>+</b> → Scriptable → taille moyenne → Ajouter. Puis appui long sur le widget → <b>Modifier le widget</b> → Script : <b>Coach echecs</b>.</li><li>Touche <b>Mettre à jour mon widget</b> après tes exercices : tes parties chess.com, elles, se mettent à jour toutes seules.</li></ol>
@@ -371,7 +372,8 @@ nav a:active{background:var(--tile2)}
   <a href="#analyse" data-v="analyse"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-5 4 4 8-8"/><path d="M14 8h6v6"/></svg>Analyse</a>
   <a href="#coach" data-v="coach"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 10h8M8 13h5"/></svg>Coach</a>
   <a href="#progres" data-v="progres"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18"/><path d="M6 17v-5M11 17V7M16 17v-8M21 17V4"/></svg>Progrès</a>
-<p class="dfoot mute">Série <b id="dstreak">0</b> j · Elo <b id="delo">—</b></p>
+<a href="#progres" id="navsync"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 18 8a4 4 0 0 1-.5 10z"/><path d="M9.5 13.5l2 2 3.5-4"/></svg>Synchro</a>
+<p class="dfoot mute">Série <b id="dstreak">0</b> j · Elo <b id="delo">—</b><br><span id="dsync"></span></p>
 </nav>
 <div class="onb" id="onb" hidden></div>
 <div class="modal" id="modal" hidden></div>
@@ -441,7 +443,7 @@ async function flush(key){
     await ref.set(JSON.parse(JSON.stringify(key==='prog'?S.prog:S.days[key])))}catch(e){console.warn('save',e)}
   const again=writing[key]==='again';writing[key]=false;if(again)flush(key);
 }
-function save(key){if(key!=='prog')day(key).t=Date.now();saveLocal();if(ready)flush(key);else dirty.add(key)}
+function save(key){if(key!=='prog')day(key).t=Date.now();saveLocal();if(ready)flush(key);else dirty.add(key);if(typeof syncSoon==='function')syncSoon()}
 function mergeProg(r){
   const p=S.prog;let more=false;
   for(const f of ['done','watched','pz']){const a=p[f]||{},b=r[f]||{};for(const k in a)if(!(k in b))more=true;p[f]=Object.assign({},a,b)}
@@ -593,12 +595,13 @@ const runStep=(box,st,cb)=>st.t==='quiz'?runQuiz(box,st,cb):runSeq(box,st,cb);
 const nav=$('#nav'),scrim=$('#scrim'),burger=$('#burger');
 function menu(open){nav.classList.toggle('open',open);scrim.hidden=!open;burger.setAttribute('aria-expanded',open);document.body.style.overflow=open?'hidden':'';if(open)nav.querySelector('a.on,a')?.focus()}
 burger.onclick=()=>menu(!nav.classList.contains('open'));$('#dclose').onclick=()=>menu(false);scrim.onclick=()=>menu(false);
-nav.addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
+nav.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;menu(false);if(a.id==='navsync'){e.preventDefault();location.hash='progres';setTimeout(()=>{renderSync();$('#scard').scrollIntoView({behavior:'smooth',block:'start'})},350)}});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open'))menu(false)});
 const views=['aujourdhui','parcours','parties','analyse','coach','progres','lecon'];
 function route(){
   const h=(location.hash||'#aujourdhui').slice(1);const v=h.startsWith('lecon-')?'lecon':views.includes(h)?h:'aujourdhui';
   views.forEach(x=>{const s=$('#v-'+x),was=!s.hidden;s.hidden=x!==v;if(!s.hidden&&!was){s.style.animation='none';s.offsetWidth;s.style.animation=''}});
+  const md=$('#modal');if(!md.hidden){md.hidden=true;md.innerHTML='';document.body.style.overflow=''}
   $('#app').classList.toggle('wide',v==='aujourdhui');
   document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v||(v==='lecon'&&a.dataset.v==='parcours')));
   if(!DATA)return;
@@ -934,7 +937,7 @@ async function startAnalysis(o){
       AN.pct=Math.round((i+1)/P.fens.length*100);const bar=$('#anpbar');if(bar){bar.style.width=AN.pct+'%';$('#anptxt').textContent='Analyse en cours… '+AN.pct+' %'}
     }
   }
-  const C=classify(P,ev);ANC[key]={ev,acc:C.acc,me,ts:Date.now()};saveANC();
+  const C=classify(P,ev);ANC[key]={ev,acc:C.acc,me,ts:Date.now()};saveANC();syncSoon();
   Object.assign(AN,{ev,...C,state:'done',ply:0});renderAnalyse();renderTiles();
   const a=C.acc[me];if(a!=null&&a>=80)setTimeout(()=>celebrate('Précision '+String(a).replace('.',',')+' %','Belle partie !'),400);
 }
@@ -997,6 +1000,74 @@ Les coups du moteur sont fiables : ne les contredis pas. Explique simplement, po
   go(A.ply||0);
 }
 function bestSan(i){const A=AN,u=A&&A.ev[i]&&A.ev[i].best;if(!u)return'';const c=new Chess(A.P.fens[i]);const m=c.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});return m?fr(m.san):''}
+
+/* ---------- synchro téléphone ↔ PC (gist GitHub secret) ---------- */
+const SYK='coach-sync-v1';let SY={};try{SY=JSON.parse(localStorage.getItem(SYK)||'{}')}catch(e){}
+const saveSY=()=>{try{const {st,...k}=SY;localStorage.setItem(SYK,JSON.stringify(k))}catch(e){}};
+const GH='https://api.github.com',GDESC="Mon coach d'échecs — synchronisation",GFILE='coach-echecs.json';
+const TOKEN_URL='https://github.com/settings/tokens/new?scopes=gist&description='+encodeURIComponent("Coach echecs sync");
+async function gh(path,opt={}){
+  const r=await fetch(GH+path,Object.assign({},opt,{headers:Object.assign({Authorization:'Bearer '+SY.token,Accept:'application/vnd.github+json'},opt.body?{'Content-Type':'application/json'}:{})}));
+  if(r.status===401||r.status===403){const e=new Error('auth');e.auth=true;throw e}
+  if(!r.ok)throw new Error('http '+r.status);return r.status===204?null:r.json();
+}
+const stable=x=>Array.isArray(x)?'['+x.map(stable).join(',')+']':x&&typeof x==='object'?'{'+Object.keys(x).filter(k=>x[k]!==undefined).sort().map(k=>JSON.stringify(k)+':'+stable(x[k])).join(',')+'}':JSON.stringify(x);
+const syncBody=()=>({v:1,prog:S.prog,days:S.days,an:ANC});
+function mergeDaySmart(r){
+  if(!r||!r.k)return;const l=S.days[r.k];if(!l){S.days[r.k]=JSON.parse(JSON.stringify(r));return}
+  const [nw,od]=(r.t||0)>=(l.t||0)?[r,l]:[l,r];const m=JSON.parse(JSON.stringify(nw));
+  for(const f of ['pz','pzok','vd','fx'])if(nw[f]||od[f])m[f]=true;
+  const sk=[...new Set([...(nw.sk||[]),...(od.sk||[])])];if(sk.length)m.sk=sk;
+  if(!m.v&&od.v)m.v=od.v;
+  m.g=[0,1,2].map(j=>{const a=(nw.g||[])[j]||{},b=(od.g||[])[j]||{};return a.r||a.url?a:(b.r||b.url?b:a)});
+  m.t=Math.max(nw.t||0,od.t||0);S.days[r.k]=m;
+}
+let syncing=false,syncAgain=false,syT=null;
+async function syncNow(){
+  if(!SY.token||!SY.id||IN_CLAUDE)return;if(syncing){syncAgain=true;return}
+  syncing=true;SY.st='sync';renderSync();
+  try{
+    const g=await gh('/gists/'+SY.id),f=g.files&&g.files[GFILE];let remote=null;
+    if(f){let txt=f.content;if(f.truncated&&f.raw_url)txt=await fetch(f.raw_url).then(r=>r.text());try{remote=JSON.parse(txt)}catch(e){}}
+    const before=stable({p:S.prog,d:S.days});
+    if(remote){mergeProg(remote.prog||{});Object.values(remote.days||{}).forEach(mergeDaySmart);
+      for(const k in (remote.an||{}))if(!ANC[k]||(remote.an[k].ts||0)>(ANC[k].ts||0))ANC[k]=remote.an[k];saveANC()}
+    dirty.clear();saveLocal();
+    const now=stable({p:S.prog,d:S.days,a:ANC}),rem=remote?stable({p:remote.prog,d:remote.days,a:remote.an||{}}):'';
+    if(now!==rem)await gh('/gists/'+SY.id,{method:'PATCH',body:JSON.stringify({files:{[GFILE]:{content:JSON.stringify(syncBody())}}})});
+    SY.at=Date.now();SY.st='ok';SY.err='';
+    if(stable({p:S.prog,d:S.days})!==before){refresh();const v=(location.hash||'').slice(1);if(v==='progres')renderProgress()}
+  }catch(e){SY.st='err';SY.err=e.auth?'GitHub refuse la clé : crée une nouvelle clé et colle-la ici.':'Synchro impossible pour le moment (pas de réseau ?). Elle réessaiera toute seule.'}
+  saveSY();syncing=false;renderSync();if(syncAgain){syncAgain=false;syncNow()}
+}
+const syncSoon=()=>{if(SY.token&&SY.id){clearTimeout(syT);syT=setTimeout(syncNow,2500)}};
+async function syncSetup(token){
+  SY={token:token.trim()};
+  try{
+    const list=await gh('/gists?per_page=100');let g=(list||[]).find(x=>x.description===GDESC);
+    if(!g)g=await gh('/gists',{method:'POST',body:JSON.stringify({description:GDESC,public:false,files:{[GFILE]:{content:JSON.stringify(syncBody())}}})});
+    SY.id=g.id;saveSY();await syncNow();if(SY.st==='ok')celebrate('Synchro activée !','Ton téléphone et ton PC partagent ta progression');
+  }catch(e){SY={err:e.auth?'Cette clé ne marche pas. Vérifie que tu as coché « gist » et copié toute la clé.':'Impossible de joindre GitHub. Réessaie.'};saveSY();renderSync()}
+}
+function renderSync(){
+  const box=$('#scard'),foot=$('#dsync');if(!box)return;
+  const on=SY.token&&SY.id;
+  if(foot)foot.textContent=IN_CLAUDE?'':on?(SY.st==='err'?'Synchro : erreur':SY.st==='sync'?'Synchro…':'Synchro ✓ '+(SY.at?fmtAgo(SY.at):'')):'Synchro désactivée';
+  if(IN_CLAUDE){box.innerHTML=`<h2>Synchronisation</h2><p class="mute">Ici, dans Claude, ta progression est enregistrée dans ton compte Claude. La synchro entre l'appli de ton iPhone et ton PC se règle dans l'appli installée.</p>`;return}
+  if(!on){box.innerHTML=`<div class="lhead"><span class="tile" style="--mc:#3b82f6">${svgI('sync','ti')}</span><div><p class="kicker">Téléphone ↔ PC</p><h2>Synchronisation</h2></div></div>
+    <p class="mute">Fais un puzzle sur ton téléphone, il apparaît sur ton PC, et inversement. Ta progression est rangée dans une note secrète de ton compte GitHub.</p>
+    <ol class="wsteps"><li>Touche <b>Créer ma clé GitHub</b>. Sur la page GitHub, choisis Expiration : <b>No expiration</b>, puis touche <b>Generate token</b> en bas.</li><li>Copie la clé (elle commence par <b>ghp_</b>) et colle-la ci-dessous, puis touche <b>Activer</b>.</li><li>Fais pareil sur ton PC, dans l'appli ouverte à l'adresse <b>zafixzafix87-design.github.io</b>.</li></ol>
+    <a class="btn sm" href="${TOKEN_URL}" target="_blank" rel="noopener">Créer ma clé GitHub ${svgI('ext','')}</a>
+    <div class="row" style="margin-top:12px"><input id="stok" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Colle ta clé ghp_…" style="flex:1 1 200px"><button class="btn acc" id="son">Activer</button></div>
+    ${SY.err?`<p class="note bad">${esc(SY.err)}</p>`:''}<p class="mute" style="font-size:12.5px;margin:10px 0 0">Cette clé ne donne accès qu'à tes notes (gists) GitHub, rien d'autre. Elle reste sur ton appareil.</p>`;
+    $('#son').onclick=()=>{const t=$('#stok').value.trim();if(!t){$('#stok').focus();return}$('#son').disabled=true;$('#son').textContent='Connexion…';syncSetup(t)};return}
+  box.innerHTML=`<div class="lhead"><span class="tile" style="--mc:#3b82f6">${svgI('sync','ti')}</span><div><p class="kicker">Téléphone ↔ PC</p><h2>Synchronisation active</h2></div></div>
+  <div class="sync" style="margin:12px 0"><span class="dot" style="${SY.st==='err'?'background:#f43f5e;box-shadow:0 0 0 4px #f43f5e33':SY.st==='sync'?'background:#fbbf24;box-shadow:0 0 0 4px #fbbf2433':''}"></span>${SY.st==='sync'?'Synchronisation…':SY.st==='err'?esc(SY.err):'Synchronisé '+esc(SY.at?fmtAgo(SY.at):'')}</div>
+  <p class="mute">Tes puzzles, vidéos, leçons, parties notées et analyses passent d'un appareil à l'autre automatiquement.</p>
+  <div class="row"><button class="btn acc sm" id="snow">${svgI('sync','')} Synchroniser maintenant</button><button class="btn ghost sm" id="soff">Désactiver sur cet appareil</button></div>`;
+  $('#snow').onclick=()=>syncNow();$('#soff').onclick=()=>{SY={};saveSY();renderSync()};
+}
+if(!IN_CLAUDE){addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncNow()});setInterval(()=>{if(document.visibilityState==='visible')syncNow()},120000)}
 
 /* ---------- Progrès ---------- */
 function statGames(){
@@ -1064,7 +1135,7 @@ fetch('lessons.json').then(r=>r.json()).then(j=>{
   const nb=x=>typeof x==='string'?x.replace(/ ([:;!?»])/g,' $1').replace(/« /g,'« '):Array.isArray(x)?x.map(nb):x&&typeof x==='object'?Object.fromEntries(Object.entries(x).map(([k,v])=>[k,['moves','pre','fen','id','m','side','t','goal'].includes(k)?v:nb(v)])):x;
   DATA=j=nb(j);
   j.modules.forEach(m=>m.lessons.forEach(l=>{l.mod=m;LESS.push(l);l.steps.forEach((st,k)=>{if(st.t==='puzzle')PUZ.push({st,les:l,key:l.id+'-'+k})})}));
-  refresh();route();
+  refresh();route();renderSync();if(SY.token&&SY.id)syncNow();
   if(!S.prog.onb&&!S.prog.pseudo)showOnb();
   if(S.prog.pseudo)loadCC(false);
 }).catch(()=>{$('#tiles').innerHTML='<p class="note bad">Impossible de charger les leçons. Recharge la page.</p>'});
