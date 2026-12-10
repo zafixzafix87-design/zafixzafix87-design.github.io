@@ -1,6 +1,9 @@
 // Mon coach d'échecs — widget pour l'écran d'accueil (Scriptable)
 // Chargé par le petit script « Coach echecs » dans Scriptable.
 const APP = 'https://zafixzafix87-design.github.io/';
+const CFG = (typeof config !== 'undefined' && config) || {};
+const ARGS = (typeof args !== 'undefined' && args) || {};
+try {
 const fm = FileManager.local();
 const path = fm.joinPath(fm.documentsDirectory(), 'coach-echecs.json');
 const pad = n => String(n).padStart(2, '0');
@@ -8,7 +11,7 @@ const keyOf = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.g
 const T = keyOf(new Date());
 let st = {};
 try { if (fm.fileExists(path)) st = JSON.parse(fm.readString(path)); } catch (e) {}
-const q = (typeof args !== 'undefined' && args.queryParameters) || {};
+const q = ARGS.queryParameters || {};
 if (q.d) { try { st = JSON.parse(q.d); st.at = Date.now(); fm.writeString(path, JSON.stringify(st)); } catch (e) {} }
 const fresh = st.day === T;
 
@@ -37,7 +40,7 @@ const doneCount = items.filter(i => i[2]).length;
 const streak = (st.s || 0) + (!fresh && doneCount ? 1 : 0);
 
 const VIOLET = new Color('#8b5cf6'), LIGHT = new Color('#c4b5fd'), MUTE = new Color('#c6badb'), TILE = new Color('#2e2442'), ORANGE = new Color('#fb923c');
-const fam = config.widgetFamily || 'medium';
+const fam = CFG.widgetFamily || 'medium';
 const W = new ListWidget();
 const bg = new LinearGradient(); bg.colors = [new Color('#3b1d6e'), new Color('#17111f')]; bg.locations = [0, 1]; W.backgroundGradient = bg;
 W.url = st.url || APP;
@@ -83,6 +86,12 @@ if (fam === 'small') {
 W.addSpacer();
 if (st.at && fam !== 'small') { const u = W.addText('Mis à jour ' + new Date(st.at).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })); u.font = Font.systemFont(9); u.textColor = MUTE; u.rightAlignText(); }
 
-if (config.runsInWidget) Script.setWidget(W);
-else if (fam === 'small') await W.presentSmall(); else await W.presentMedium();
+Script.setWidget(W);
+if (!CFG.runsInWidget) { try { if (fam === 'small') await W.presentSmall(); else await W.presentMedium(); } catch (e) {} }
+} catch (err) {
+  const E = new ListWidget(); E.backgroundColor = new Color('#17111f');
+  const t = E.addText('Coach échecs'); t.font = Font.boldSystemFont(14); t.textColor = Color.white();
+  E.addSpacer(6); const m = E.addText('Erreur : ' + String(err && err.message || err)); m.font = Font.systemFont(11); m.textColor = new Color('#f9a8b8');
+  Script.setWidget(E); if (!CFG.runsInWidget) { try { await E.presentSmall(); } catch (e) {} }
+}
 Script.complete();
