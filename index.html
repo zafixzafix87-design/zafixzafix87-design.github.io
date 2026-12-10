@@ -245,6 +245,7 @@ main.wide{max-width:1180px}
 .egraph{margin-top:12px;border-radius:10px;overflow:hidden;height:90px;cursor:pointer}.egraph svg{width:100%;height:100%;display:block}
 .movelist button i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px;vertical-align:middle}
 .gi .rs[style]{color:#fff}
+.wsteps{margin:12px 0;padding-left:22px;display:grid;gap:8px;font-size:14.5px;color:var(--mute)}.wsteps b{color:#fff}
 /* menu */
 nav{position:fixed;top:0;left:0;bottom:0;width:min(310px,84vw);z-index:45;background:var(--panel);display:flex;flex-direction:column;gap:4px;padding:calc(12px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom));box-shadow:8px 0 30px #0009;transform:translateX(-105%);transition:transform .26s cubic-bezier(.3,.8,.3,1);overflow-y:auto;visibility:hidden}
 nav.open{transform:none;visibility:visible}
@@ -306,6 +307,7 @@ nav a:active{background:var(--tile2)}
           <div style="flex:1"><p class="dt-b" style="font-size:22px">Ta série</p><p class="mute" id="streaktxt" style="margin:4px 0 0"></p></div></div>
         <div class="daybar"><i id="daybar" style="width:0"></i></div>
         <div class="goals" id="goals"></div>
+        <button class="btn ghost sm" id="wupd" style="margin-top:14px;width:100%" hidden>Mettre à jour mon widget iPhone</button>
       </div>
       <div class="card" id="games"></div>
     </div>
@@ -349,6 +351,10 @@ nav a:active{background:var(--tile2)}
     <div class="card"><h2>Ton Elo en partie rapide</h2><p class="mute" id="elosrc" style="margin:4px 0 0"></p><div class="fig"><svg id="elosvg" role="img" aria-label="Courbe d'Elo"></svg></div></div>
     <div class="card"><h2>Chapitres</h2><div id="pmods"></div></div>
     <div class="card"><h2>Par ouverture</h2><div id="optable"></div></div>
+    <div class="card" id="wcard"><div class="lhead"><span class="tile" style="--mc:#7c3aed"><svg viewBox="0 0 100 120" class="ti" aria-hidden="true"><use href="#flame"/></svg></span><div><p class="kicker">Écran d'accueil</p><h2>Ton widget iPhone</h2></div></div>
+      <p class="mute">Ta série, ton Elo, et ce que tu as fait aujourd'hui (puzzle, vidéo, leçon, parties) directement sur ton écran d'accueil. Il passe par l'appli gratuite Scriptable.</p>
+      <ol class="wsteps"><li>Installe <a href="https://apps.apple.com/fr/app/scriptable/id1405459188" target="_blank" rel="noopener">Scriptable</a> depuis l'App Store (gratuit).</li><li>Touche <b>Copier le script</b> ci-dessous.</li><li>Dans Scriptable, touche <b>+</b>, colle le script, puis touche le titre en haut et renomme-le exactement <b>Coach echecs</b>.</li><li>Sur ton écran d'accueil : appui long → <b>+</b> → Scriptable → taille moyenne → Ajouter. Puis appui long sur le widget → <b>Modifier le widget</b> → Script : <b>Coach echecs</b>.</li><li>Touche <b>Mettre à jour mon widget</b> après tes exercices : tes parties chess.com, elles, se mettent à jour toutes seules.</li></ol>
+      <div class="row"><button class="btn sm" id="wcopy">Copier le script</button><button class="btn acc sm" id="wupd2">Mettre à jour mon widget</button></div><p class="mute" id="wmsg" style="margin:8px 0 0"></p></div>
     <details class="card"><summary>Sauvegarder ou transférer ta progression</summary>
       <p class="mute">Copie ta sauvegarde pour la coller dans l'appli sur un autre appareil.</p>
       <div class="row"><button class="btn sm" id="bkcopy">Copier ma sauvegarde</button></div>
@@ -605,6 +611,7 @@ function refresh(){if(!DATA)return;renderTop();renderGames();renderVideo();rende
 
 /* ---------- Accueil ---------- */
 const nextLesson=()=>LESS.find(l=>!S.prog.done[l.id]);
+const LES_MAX=3;const lessonsToday=()=>Object.values(S.prog.done||{}).filter(v=>v===TODAY).length;
 const manualGames=()=>Object.keys(S.days).sort().flatMap(k=>(S.days[k].g||[]).filter(x=>x&&x.r).map(x=>Object.assign({day:k},x)));
 const lastElo=()=>{if(ccLive()&&CC.stats&&CC.stats.rapid)return CC.stats.rapid.last.rating;const e=manualGames().filter(x=>x.elo).pop();return e?e.elo:(S.coach&&S.coach.rapide)||null};
 const gamesToday=()=>day(TODAY).g.filter(x=>x&&x.r).length;
@@ -634,9 +641,10 @@ function renderHero(){
 }
 function renderGoals(){
   const d=day(TODAY),n=gamesToday(),les=Object.values(S.prog.done).includes(TODAY);
-  const G=[['puzzle','Puzzle',!!d.pz],['lecon','Leçon',les],['video','Vidéo',!!d.vd],['parties','Parties '+Math.min(n,3)+'/3',n>=3]];
+  const G=[['puzzle','Puzzle',!!d.pz],['lecon','Leçon '+Math.min(lessonsToday(),1)+'/1',les],['video','Vidéo',!!d.vd],['parties','Parties '+Math.min(n,3)+'/3',n>=3]];
   const C=2*Math.PI*21;
   $('#goals').innerHTML=G.map(([ic,t,ok],k)=>`<button class="goal ${ok?'done':''}" data-to="${ic}"><span class="ic">${k===3&&!ok&&n?`<svg class="ring" viewBox="0 0 46 46"><circle cx="23" cy="23" r="21" fill="none" stroke="#a78bfa" stroke-width="4" stroke-dasharray="${C*n/3} ${C}" stroke-linecap="round"/></svg>`:''}${svgI(ic)}</span>${esc(t)}</button>`).join('');
+  $('#wupd').hidden=IN_CLAUDE;$('#wupd').textContent=S.prog.wid?'Mettre à jour mon widget iPhone':'Ajouter le widget sur ton iPhone';
   const c=G.filter(x=>x[2]).length;$('#gcount').textContent=c;$('#daybar').style.width=(c/4*100)+'%';
   if(c===4&&!d.fx){d.fx=true;save(TODAY);setTimeout(()=>celebrate('Journée complète !','Les 4 objectifs du jour sont faits'),700)}
 }
@@ -651,8 +659,9 @@ function renderTiles(){
   <div class="plays"><a class="pbtn" href="https://www.chess.com/play/online" target="_blank" rel="noopener">${tileIco('#8b5cf6','<span class="pc wp"></span>')}Partie 10 min</a><a class="pbtn" href="https://www.chess.com/play/computer" target="_blank" rel="noopener">${tileIco('#3b82f6','<span class="pc wq"></span>')}Contre l'ordi</a><button class="pbtn" data-act="log">${tileIco('#eab308','<span class="pc wr"></span>')}Noter une partie</button>${live&&CC.pz&&CC.pz.pgn?`<button class="pbtn" data-act="ccpz">${tileIco('#f97316',flameIn)}Puzzle chess.com</button>`:`<a class="pbtn" href="#parties">${tileIco('#14b8a6','<span class="pc bk"></span>')}Mes parties</a>`}</div></div>`;
   h+=`<div class="dt"><div class="dt-h">${tileIco('#f97316',flameIn)}<div><p class="dt-t">Puzzles</p><p class="dt-b">${solved}<span class="fl-s"><svg viewBox="0 0 100 120" aria-hidden="true"><use href="#flame"/></svg>${st}</span></p><p class="dt-s">${d.pzok?'Réussi aujourd\'hui':d.pz?'Réussi avec aide':esc(pz.les.title)}</p></div></div>
   <button class="mini-wrap" data-act="puzzle" aria-label="Ouvrir le puzzle du jour">${mini(pp.g.fen(),pp.g.turn(),pp.last)}</button><button class="dt-go acc" data-act="puzzle">${d.pz?'Rejouer le puzzle':'Résoudre le puzzle'}</button></div>`;
-  h+=l?`<div class="dt"><div class="dt-h">${tile(l.mod.id)}<div><p class="dt-t">Prochaine leçon</p><p class="dt-l">${esc(l.title)}</p><p class="dt-s">${esc(l.mod.title)}</p></div></div>
-  <a class="mini-wrap" href="#lecon-${l.id}" aria-label="Ouvrir la leçon">${mini(lp.fen,lp.orient,lp.last)}</a><a class="dt-go" href="#lecon-${l.id}">Commencer la leçon</a></div>`
+  const lt=lessonsToday(),capped=lt>=LES_MAX;
+  h+=l?`<div class="dt"><div class="dt-h">${tile(l.mod.id)}<div><p class="dt-t">${lt?'Leçon du jour faite ✓':'Leçon du jour'}</p><p class="dt-l">${capped?'Reviens demain':esc(l.title)}</p><p class="dt-s">${capped?'3 leçons aujourd\'hui : c\'est le maximum':lt?'Encore '+(LES_MAX-lt)+' possible'+(LES_MAX-lt>1?'s':'')+' en bonus':esc(l.mod.title)}</p></div></div>
+  <a class="mini-wrap" href="${capped?'#parcours':'#lecon-'+l.id}" aria-label="Ouvrir la leçon">${mini(lp.fen,lp.orient,lp.last)}</a><a class="dt-go ${lt?'':'acc'}" href="${capped?'#parcours':'#lecon-'+l.id}">${capped?'Réviser une leçon':lt?'Leçon bonus':'Commencer la leçon'}</a></div>`
    :`<div class="dt"><div class="dt-h">${tile('finir')}<div><p class="dt-t">Leçons</p><p class="dt-l">Parcours terminé !</p></div></div><a class="mini-wrap" href="#parcours">${mini(new Chess().fen())}</a><a class="dt-go" href="#parcours">Réviser une leçon</a></div>`;
   const ac2=last&&ANC[last.url],RW={V:'Gagnée',N:'Nulle',D:'Perdue'};
   h+=last?`<div class="dt t-wide"><div class="dt-h">${tileIco('#14b8a6',svgI('analyse','ti'))}<div><p class="dt-t">Analyse</p><p class="dt-b">${ac2&&ac2.acc[ac2.me]!=null?esc(String(ac2.acc[ac2.me]).replace('.',','))+'<small>précision</small>':RW[last.res]}</p><p class="dt-s">${ac2?RW[last.res]+' ':''}contre ${esc(last.opp)} (${esc(last.oppElo)})</p></div></div>
@@ -758,11 +767,13 @@ function renderParcours(){
   $('#lsum').innerHTML=`<div class="lhead"><div class="ringwrap">${ring(done/LESS.length)}<b>${Math.round(done/LESS.length*100)}%</b></div><div><h2>${done} leçon${done>1?'s':''} sur ${LESS.length}</h2><p class="mute" style="margin:4px 0 10px">${nl?'Prochaine : '+esc(nl.title):'Tout est terminé, bravo !'}</p>${nl?`<a class="btn acc sm" href="#lecon-${nl.id}">Continuer ${svgI('next','')}</a>`:''}</div></div>`;
   $('#mods').innerHTML=DATA.modules.map(m=>{const n=m.lessons.filter(l=>S.prog.done[l.id]).length,c=MOD[m.id].c;
     return `<div class="card mod" style="--mc:${c}"><div class="mt">${tile(m.id)}<div><h2>${esc(m.title)}</h2><p class="mute" style="margin:2px 0 0">${n}/${m.lessons.length} leçons</p></div></div><div class="bar" style="margin-top:12px"><i style="width:${n/m.lessons.length*100}%"></i></div><div class="lessons">${
-      m.lessons.map((l,k)=>`<a class="les ${S.prog.done[l.id]?'done':''} ${nl&&nl.id===l.id?'next':''}" href="#lecon-${l.id}"><span class="n">${k+1}</span><span>${esc(l.title)}</span>${nl&&nl.id===l.id?'<span class="go">À faire</span>':''}</a>`).join('')}</div></div>`}).join('');
+      m.lessons.map((l,k)=>`<a class="les ${S.prog.done[l.id]?'done':''} ${nl&&nl.id===l.id?'next':''}" href="#lecon-${l.id}"><span class="n">${k+1}</span><span>${esc(l.title)}</span>${nl&&nl.id===l.id?`<span class="go">${lessonsToday()>=LES_MAX?'Demain':lessonsToday()?'Bonus':'À faire'}</span>`:''}</a>`).join('')}</div></div>`}).join('');
 }
 function openLesson(id){
   const l=LESS.find(x=>x.id===id),box=$('#v-lecon');if(!l){location.hash='parcours';return}
   box.style.setProperty('--mc',MOD[l.mod.id].c);
+  if(!S.prog.done[id]&&lessonsToday()>=LES_MAX){box.innerHTML=`<a href="#parcours" class="btn ghost sm">← Leçons</a><div class="lhead" style="margin-top:16px">${tile(l.mod.id,'big')}<div><p class="kicker">${esc(l.mod.title)}</p><h1 style="font-size:27px">${esc(l.title)}</h1></div></div>
+    <p class="note" style="margin-top:18px">Tu as déjà fait ${LES_MAX} leçons aujourd'hui : c'est le maximum, pour bien retenir. Celle-ci t'attend demain ! En attendant, tu peux réviser une leçon déjà faite ou jouer tes parties.</p><a class="btn acc big" href="#parcours" style="margin-top:8px">Réviser une leçon</a>`;return}
   box.innerHTML=`<a href="#parcours" class="btn ghost sm">← Leçons</a>
   <div class="lhead" style="margin-top:16px">${tile(l.mod.id,'big')}<div><p class="kicker">${esc(l.mod.title)}</p><h1 style="font-size:27px">${esc(l.title)}</h1></div></div>
   <div class="steps" id="steps">${l.steps.map(()=>'<i></i>').join('')}</div>
@@ -776,8 +787,9 @@ function openLesson(id){
   cont.onclick=()=>{k++;if(k<l.steps.length){show();$('#stp').scrollIntoView({behavior:'smooth',block:'start'});return}
     const first=!S.prog.done[id];if(first){S.prog.done[id]=TODAY;save('prog')}
     const nx=nextLesson();$('#restart').hidden=true;
-    $('#stbox').innerHTML=`<p class="note good" style="margin-top:0">Leçon terminée ! Tu as fait ${Object.keys(S.prog.done).length} leçon(s) sur ${LESS.length}.</p>`;$('#stp').textContent='Terminé';
-    cont.outerHTML=nx?`<a class="btn acc big" href="#lecon-${nx.id}">Leçon suivante : ${esc(nx.title)}</a>`:'<a class="btn acc big" href="#parcours">Retour aux leçons</a>';
+    const lt=lessonsToday();
+    $('#stbox').innerHTML=`<p class="note good" style="margin-top:0">${first?(lt===1?'Leçon du jour faite ! ':lt>=LES_MAX?'3 leçons aujourd\'hui, c\'est le maximum : la suite demain ! ':'Leçon bonus faite ! '):'Révision terminée ! '}${first&&lt<LES_MAX?'Tu peux en faire encore '+(LES_MAX-lt)+' aujourd\'hui si tu veux. ':''}Total : ${Object.keys(S.prog.done).length}/${LESS.length} leçons.</p>`;$('#stp').textContent='Terminé';
+    cont.outerHTML=nx&&lt<LES_MAX?`<a class="btn ${lt?'':'acc'} big" href="#lecon-${nx.id}">Leçon suivante : ${esc(nx.title)}</a>`:'<a class="btn acc big" href="#aujourdhui">Retour à l\'accueil</a>';
     refresh();celebrate('Leçon terminée !',l.title)};
   show();
 }
@@ -1022,6 +1034,14 @@ function drawElo(){
 const ro=new ResizeObserver(drawElo);ro.observe(svg);
 $('#bkcopy').onclick=async()=>{const t=btoa(unescape(encodeURIComponent(JSON.stringify({prog:S.prog,days:S.days}))));try{await navigator.clipboard.writeText(t);$('#bkmsg').textContent='Sauvegarde copiée.'}catch(e){$('#bkin').value=t;$('#bkmsg').textContent='Copie le texte ci-dessus.'}};
 $('#bkload').onclick=()=>{try{const j=JSON.parse(decodeURIComponent(escape(atob($('#bkin').value.trim()))));if(!j.prog)throw 0;mergeProg(j.prog);Object.values(j.days||{}).forEach(mergeDay);saveLocal();dirty.forEach(k=>save(k));$('#bkmsg').textContent='Sauvegarde chargée !';refresh();renderProgress()}catch(e){$('#bkmsg').textContent='Sauvegarde illisible.'}};
+
+/* ---------- widget iPhone ---------- */
+const WLOADER="// Coach echecs : widget de « Mon coach d'échecs »\nconst fm = FileManager.local(), p = fm.joinPath(fm.documentsDirectory(), 'coach-echecs-widget.js');\nlet code = '';\ntry { code = await new Request('https://zafixzafix87-design.github.io/widget.js').loadString(); if (code.includes('ListWidget')) fm.writeString(p, code); } catch (e) {}\nif (!code.includes('ListWidget') && fm.fileExists(p)) code = fm.readString(p);\nawait (new Function('return (async () => {' + code + '\\n})()'))();";
+function widgetPayload(){const d=day(TODAY);return{day:TODAY,u:S.prog.pseudo||'',pz:!!d.pz,vd:!!d.vd,les:lessonsToday(),s:streak(),g:d.g.filter(x=>x&&x.r).map(x=>x.r),elo:lastElo()||null,url:location.origin+location.pathname}}
+function updateWidget(){S.prog.wid=1;save('prog');location.href='scriptable:///run/'+encodeURIComponent('Coach echecs')+'?d='+encodeURIComponent(JSON.stringify(widgetPayload()))}
+$('#wupd').onclick=()=>{if(S.prog.wid)updateWidget();else{location.hash='progres';setTimeout(()=>$('#wcard').scrollIntoView({behavior:'smooth',block:'start'}),350)}};$('#wupd2').onclick=updateWidget;
+$('#wcopy').onclick=async()=>{try{await navigator.clipboard.writeText(WLOADER);$('#wmsg').textContent='Script copié ! Colle-le dans un nouveau script Scriptable.'}catch(e){$('#wmsg').textContent='Copie impossible ici : ouvre l\'appli installée sur ton iPhone.'}};
+if(IN_CLAUDE)$('#wcard').hidden=true;
 
 /* ---------- accueil de bienvenue ---------- */
 function showOnb(){
