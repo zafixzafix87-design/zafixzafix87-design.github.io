@@ -1,1 +1,2022 @@
-{"modules":[{"id":"bases","title":"Les bases qui font gagner","lessons":[{"id":"b1","title":"La routine anti-gaffe","intro":["À ton niveau, la plupart des parties se perdent sur une pièce laissée en prise, pas sur une ouverture mal connue.","Avant chaque coup, fais la routine É-C-M : Échecs (quels échecs je peux donner ou subir ?), Captures (qu'est-ce qui peut être pris ?), Menaces (que veut faire l'adversaire avec son dernier coup ?).","Valeur des pièces : pion 1, cavalier 3, fou 3, tour 5, dame 9."],"steps":[{"t":"puzzle","pre":["e4","e5","Nf3","Nc6","d4","exd4","Nxd4","Qg5"],"moves":["Bxg5"],"prompt":"Les Noirs viennent de jouer ...Dg5. Fais la routine : C comme Captures !","explain":"Le fou c1 voit g5 depuis que le pion d est parti. Une dame gratuite : c'est exactement ce que la routine É-C-M t'aide à voir."},{"t":"quiz","q":"Tu donnes ta tour contre un fou et un pion. Bonne affaire ?","choices":["Oui, tu gagnes 1 point","Non, tu perds 1 point (5 contre 3 + 1)","C'est parfaitement égal"],"a":1,"explain":"Tour = 5, fou + pion = 4. Tu perds un point de matériel, sauf si tu gagnes autre chose (une attaque, un mat)."}]},{"id":"b2","title":"Les 3 principes d'ouverture","intro":["1. Occupe le centre avec tes pions (e4, d4 avec les Blancs ; e5, d5 avec les Noirs).","2. Sors tes cavaliers et tes fous avant ta dame, et ne joue pas deux fois la même pièce sans raison.","3. Roque tôt, avant le 10e coup.","Joue les coups blancs de ce modèle : chaque coup suit un principe."],"steps":[{"t":"line","side":"w","moves":["e4","e5","Nf3","Nc6","Bc4","Bc5","c3","Nf6","d3","d6","O-O","O-O"],"notes":{"0":"Un pion au centre, qui ouvre la route au fou et à la dame.","2":"Le cavalier sort ET attaque e5.","4":"Le fou vise f7, la case faible à côté du roi noir.","6":"Prépare d4 plus tard pour prendre tout le centre.","8":"Solide : protège e4 et libère le fou c1.","10":"Roi à l'abri et tour activée. Ouverture réussie !"}},{"t":"quiz","q":"Laquelle de ces habitudes est mauvaise dans l'ouverture ?","choices":["Sortir la dame dès le 2e coup","Roquer avant le 10e coup","Développer les cavaliers vers le centre"],"a":0,"explain":"Une dame sortie trop tôt se fait chasser par les pièces adverses, qui se développent en gagnant du temps."}]},{"id":"b3","title":"Ne jamais subir le coup du berger","intro":["Le coup du berger, c'est la dame en h5 (ou f3) et le fou en c4 qui visent f7 : mat en 4 coups.","La parade est simple : défendre f7 tout en chassant la dame avec gain de temps."],"steps":[{"t":"demo","moves":["e4","e5","Bc4","Nc6","Qh5","Nf6","Qxf7#"],"notes":{"4":"Double menace : sur e5 et surtout sur f7.","5":"Erreur ! Le cavalier attaque la dame mais oublie f7.","6":"Mat : f7 n'était défendu que par le roi."},"bad":[5]},{"t":"line","side":"b","moves":["e4","e5","Bc4","Nc6","Qh5","g6","Qf3","Nf6"],"notes":{"5":"g6 chasse la dame ET ferme la diagonale h5-f7.","7":"Le cavalier bloque la colonne f : plus de mat. Les Blancs ont perdu du temps avec leur dame."}}]}]},{"id":"tactique","title":"Les tactiques","lessons":[{"id":"t1","title":"La fourchette","intro":["Une fourchette, c'est une pièce qui attaque deux cibles en même temps. L'adversaire ne peut en sauver qu'une.","Le cavalier est le champion des fourchettes, surtout quand il donne échec en même temps."],"steps":[{"t":"puzzle","fen":"r5k1/pp3ppp/2q5/3N4/8/8/PP3PPP/R3R1K1 w - - 0 1","moves":["Ne7+","Kf8","Nxc6"],"prompt":"Les Blancs jouent. Trouve la fourchette du cavalier.","explain":"Ce7+ attaque le roi g8 et la dame c6 d'un seul coup. Le roi doit bouger, la dame tombe."},{"t":"puzzle","fen":"r5k1/p5pp/8/7n/8/8/P5PP/3Q2K1 w - - 0 1","moves":["Qd5+","Kh8","Qxa8+"],"prompt":"La dame aussi fait des fourchettes. Trouve l'échec qui gagne une tour.","explain":"Dd5+ vise le roi g8 et la tour a8 sur deux diagonales. Après le déplacement du roi, Dxa8."}]},{"id":"t2","title":"Le clouage","intro":["Une pièce clouée ne peut pas bouger sans exposer une pièce plus précieuse derrière elle.","Clouée au roi, elle ne peut plus bouger du tout : c'est un clouage absolu. Clouée à la dame, elle peut bouger, mais ça coûte cher."],"steps":[{"t":"puzzle","fen":"r3k2r/pp1q1ppp/4p3/2p5/3P4/2NB4/PPP2PPP/R4RK1 w kq - 0 1","moves":["Bb5","Qxb5","Nxb5"],"prompt":"La dame noire et le roi sont sur la même diagonale. Profite-en.","explain":"Fb5 cloue la dame au roi : elle ne peut pas s'enfuir. Elle se donne contre un fou."}]},{"id":"t3","title":"L'enfilade","intro":["L'enfilade est l'inverse du clouage : tu attaques la pièce la plus précieuse en premier (souvent le roi). Elle doit bouger, et tu prends la pièce cachée derrière."],"steps":[{"t":"puzzle","fen":"8/8/r2k4/5p2/8/8/5PP1/6KR w - - 0 1","moves":["Rh6+","Kd5","Rxa6"],"prompt":"Le roi noir et sa tour sont sur la même rangée. Enfile-les !","explain":"Th6+ : le roi doit quitter la 6e rangée, et la tour a6 n'est plus protégée."}]},{"id":"t4","title":"L'attaque à la découverte","intro":["Quand une pièce bouge et démasque l'attaque d'une autre pièce derrière elle, tu fais deux menaces en un seul coup.","Si la pièce qui bouge donne échec, l'adversaire n'a pas le temps de sauver l'autre cible."],"steps":[{"t":"puzzle","fen":"5rk1/4qppp/8/8/4B3/8/5PPP/1N2R1K1 w - - 0 1","moves":["Bxh7+","Kxh7","Rxe7"],"prompt":"Ton fou bloque la tour e1 qui vise la dame e7. Fais-le bouger… avec échec.","explain":"Fxh7+ ! Le roi doit répondre à l'échec, et la tour e1 prend la dame e7."},{"t":"quiz","q":"Contre un échec double (deux pièces qui donnent échec), quelle est la seule défense ?","choices":["Déplacer le roi","Prendre une des deux pièces","Interposer une pièce"],"a":0,"explain":"On ne peut ni prendre ni bloquer deux pièces à la fois : seul le roi peut bouger."}]}]},{"id":"gambit-dame","title":"Le Gambit Dame (Blancs)","lessons":[{"id":"g1","title":"L'idée du Gambit Dame","intro":["1.d4 d5 2.c4 : tu proposes le pion c4 pour détourner le pion d5 du centre.","Ce n'est pas un vrai sacrifice : si les Noirs prennent, tu récupères presque toujours le pion.","Ton plan : dominer le centre, développer vite, roquer, puis pousser e4 quand c'est possible."],"steps":[{"t":"line","side":"w","moves":["d4","d5","c4"],"notes":{"0":"Le pion d4 contrôle e5 et c5.","2":"Le gambit : c4 attaque d5. Si ...dxc4, tu auras le centre."}},{"t":"quiz","q":"Après 2...dxc4, pourquoi les Blancs ne s'inquiètent pas ?","choices":["Ils récupèrent le pion avec e3 puis Fxc4","Ils sont déjà perdants","Il faut jouer b3 tout de suite"],"a":0,"explain":"e3 libère le fou f1 qui reprend en c4 : pion récupéré et pièce développée."}]},{"id":"g2","title":"Gambit Dame refusé : le modèle","intro":["Le plus souvent, les Noirs défendent d5 avec ...e6 : c'est le Gambit Dame refusé.","Joue le schéma classique : cavaliers en c3 et f3, fou en g5, e3, tour en c1."],"steps":[{"t":"line","side":"w","moves":["d4","d5","c4","e6","Nc3","Nf6","Bg5","Be7","e3","O-O","Nf3","Nbd7","Rc1","c6","Bd3","dxc4","Bxc4"],"notes":{"4":"Encore plus de pression sur d5.","6":"Cloue le cavalier f6 à la dame d8.","8":"Libère le fou f1.","10":"Tout se développe vers le centre.","12":"La tour se place sur la colonne c, qui va s'ouvrir.","14":"Si les Noirs prennent en c4, le fou reprend.","16":"Le fou n'a bougé qu'une fois pour arriver en c4 : tu as gagné du temps."}}]},{"id":"g3","title":"Le piège de l'Éléphant","intro":["Un piège classique où les Blancs croient gagner un pion… et perdent une pièce.","Regarde, puis réponds à la question pour ne jamais tomber dedans."],"steps":[{"t":"demo","moves":["d4","d5","c4","e6","Nc3","Nf6","Bg5","Nbd7","cxd5","exd5","Nxd5","Nxd5","Bxd8","Bb4+","Qd2","Bxd2+","Kxd2","Kxd8"],"bad":[10],"notes":{"7":"Le pion d5 semble faible… c'est un appât.","10":"Erreur ! On croit que le cavalier f6 est cloué.","11":"Il ne l'était pas vraiment : le cavalier abandonne sa dame !","12":"Les Blancs prennent la dame…","13":"…mais cet échec du fou récupère tout.","17":"Bilan : les Noirs ont une pièce de plus. Un clouage sur la dame n'est pas absolu."}},{"t":"quiz","q":"Après 5.cxd5 exd5, quel coup perd une pièce ?","choices":["6.Cxd5","6.e3","6.Cf3"],"a":0,"explain":"6.Cxd5?? Cxd5 ! 7.Fxd8 Fb4+ et les Noirs récupèrent la dame avec une pièce de plus.","pre":["d4","d5","c4","e6","Nc3","Nf6","Bg5","Nbd7","cxd5","exd5"]}]},{"id":"g4","title":"Gambit accepté : punir ...b5","intro":["Si les Noirs prennent en c4 puis s'accrochent au pion avec ...b5, ils affaiblissent la grande diagonale vers a8.","Joue la punition."],"steps":[{"t":"line","side":"w","moves":["d4","d5","c4","dxc4","e3","b5","a4","c6","axb5","cxb5","Qf3"],"notes":{"4":"Menace Fxc4 : le pion va revenir.","6":"On attaque le soutien du pion c4.","8":"La colonne a s'ouvre pour ta tour a1.","10":"Double attaque sur la tour a8 (dame + tour a1). Les Noirs perdent du matériel."}}]},{"id":"g5","title":"La défense Slave","intro":["Avec 2...c6, les Noirs défendent d5 par un pion sans enfermer leur fou c8. C'est solide.","Ton plan : récupérer le pion c4, roquer, puis pousser e4."],"steps":[{"t":"line","side":"w","moves":["d4","d5","c4","c6","Nf3","Nf6","Nc3","dxc4","a4","Bf5","e3","e6","Bxc4","Bb4","O-O","O-O","Qe2"],"notes":{"8":"Empêche ...b5, qui permettrait de garder le pion.","12":"Pion récupéré, fou développé.","14":"Roi à l'abri.","16":"Prépare e4 : le plan principal des Blancs."}}]},{"id":"g6","title":"Contre-gambit Albin et piège de Lasker","intro":["Les Noirs peuvent répondre au gambit par un gambit : 2...e5, le contre-gambit Albin.","Le pion d4 noir est plus dangereux qu'il n'en a l'air. Regarde d'abord le piège, puis joue la bonne réponse."],"steps":[{"t":"demo","moves":["d4","d5","c4","e5","dxe5","d4","e3","Bb4+","Bd2","dxe3","Bxb4","exf2+","Ke2","fxg1=N+"],"bad":[10],"notes":{"6":"Imprécis : ce coup ouvre la porte au piège.","10":"La gaffe : le fou b4 est pris, mais…","11":"…le pion avance avec échec.","13":"Promotion en CAVALIER avec échec ! Les Noirs vont gagner énormément de matériel."}},{"t":"line","side":"w","moves":["d4","d5","c4","e5","dxe5","d4","Nf3","Nc6","g3"],"notes":{"4":"Prends le pion.","6":"Le bon coup : on développe et on protège e5. Pas de e3 !","8":"Le fou ira en g2. Tu rendras parfois le pion pour un jeu excellent."}}]},{"id":"g7","title":"Le grand plan : l'attaque de minorité","intro":["Dans la variante d'échange (cxd5 exd5), les Blancs ont 2 pions (a, b) contre 3 pions noirs (a, b, c) sur l'aile dame.","Le plan : pousser b4-b5 pour attaquer le pion c6 et laisser aux Noirs un pion faible. C'est le plan n°1 du Gambit Dame."],"steps":[{"t":"demo","moves":["d4","d5","c4","e6","Nc3","Nf6","cxd5","exd5","Bg5","c6","e3","Be7","Bd3","Nbd7","Qc2","O-O","Nf3","Re8","O-O","Nf8","Rab1","Ng6","b4","a6","a4","Be6","b5"],"notes":{"6":"La variante d'échange : structure fixée.","14":"La dame vise h7 et soutient le plan.","20":"La tour se place derrière le pion b : le signal de départ.","22":"C'est parti : b4…","24":"…a4 pour soutenir b5…","26":"b5 ! Après bxc6 ou axb5, les Noirs gardent un pion faible en c6 ou d5."}}]}]},{"id":"gambits","title":"D'autres gambits (Blancs)","lessons":[{"id":"x1","title":"Le Gambit Evans","intro":["Une arme contre l'Italienne (3...Fc5). Tu donnes le pion b4 pour gagner du temps et prendre le centre.","Il a été joué par les plus grands, de Morphy à Kasparov."],"steps":[{"t":"line","side":"w","moves":["e4","e5","Nf3","Nc6","Bc4","Bc5","b4","Bxb4","c3","Ba5","d4","exd4","O-O"],"notes":{"6":"Le sacrifice : un pion contre du temps.","8":"Chasse le fou en gagnant un temps et prépare d4.","10":"Centre ouvert : tes pièces vont plus vite que les siennes.","12":"Roi à l'abri, la tour arrive en e1. Ton avance de développement vaut le pion."}}]},{"id":"x2","title":"Le Gambit Écossais","intro":["Contre 1...e5 2...Cc6 : 3.d4 puis 4.Fc4. Simple à jouer et dangereux pour l'adversaire.","Au lieu de reprendre le pion tout de suite, tu développes et tu vises f7."],"steps":[{"t":"line","side":"w","moves":["e4","e5","Nf3","Nc6","d4","exd4","Bc4","Nf6","e5","d5","Bb5","Ne4","Nxd4","Bd7","Bxc6","bxc6","O-O"],"notes":{"4":"On ouvre le centre tout de suite.","6":"Développe et vise f7.","8":"Chasse le cavalier f6.","10":"Cloue le cavalier c6.","12":"Pion récupéré.","16":"Développement fini, structure noire abîmée (pions c doublés)."}}]},{"id":"x3","title":"Le Gambit Smith-Morra","intro":["Contre la Sicilienne (1...c5), tu donnes un pion pour ouvrir les colonnes c et d et développer très vite.","Très efficace jusqu'à 1500-1800 Elo."],"steps":[{"t":"line","side":"w","moves":["e4","c5","d4","cxd4","c3","dxc3","Nxc3","Nc6","Nf3","d6","Bc4","e6","O-O","Nf6","Qe2","Be7","Rd1"],"notes":{"4":"Le gambit.","6":"Un pion de moins, mais trois pièces prêtes à sortir.","10":"Vise e6 et f7.","14":"Prépare Td1 contre le pion d6.","16":"Tour sur la colonne d ouverte : pression maximale sur d6."}}]},{"id":"x4","title":"Bien jouer un gambit","intro":["Un gambit, c'est un pion contre du temps. Si tu perds ce temps, tu as juste un pion de moins.","Règles : développe une pièce par coup, roque vite, ouvre des lignes vers le roi adverse, et n'aie pas peur de rendre du matériel pour garder l'initiative."],"steps":[{"t":"quiz","q":"Tu as joué un gambit et ton adversaire a pris le pion. Quel est le meilleur réflexe ?","choices":["Récupérer le pion tout de suite, quitte à perdre du temps","Développer vite et ouvrir des lignes","Sortir la dame pour attaquer"],"a":1,"explain":"Le gambit ne marche que si tu utilises l'avance de développement que tu as payée."},{"t":"quiz","q":"Face au gambit de ton adversaire, quelle attitude est la plus sûre ?","choices":["Garder le pion à tout prix","Développer et rendre le pion si besoin","Ne jamais prendre un pion offert"],"a":1,"explain":"Prendre est souvent bien, mais s'accrocher au pion coûte du temps (voir ...b5 dans le Gambit Dame accepté)."}]}]},{"id":"noirs","title":"Avec les Noirs","lessons":[{"id":"n1","title":"Contre 1.e4 : l'Italienne","intro":["Réponds 1...e5 et développe de façon symétrique et solide. Joue les coups noirs."],"steps":[{"t":"line","side":"b","moves":["e4","e5","Nf3","Nc6","Bc4","Bc5","c3","Nf6","d3","d6","O-O","O-O"],"notes":{"1":"Toi aussi, un pion au centre.","3":"Défend e5 en développant.","5":"Le fou vise f2, la case faible des Blancs.","7":"Attaque e4.","9":"Soutient e5 et libère le fou c8.","11":"Roi en sécurité : position égale et confortable."}}]},{"id":"n2","title":"Contre le Fegatello (Cg5)","intro":["Après 3...Cf6, les Blancs jouent souvent 4.Cg5 pour attaquer f7. Il existe une seule bonne méthode.","Regarde d'abord la mauvaise reprise, puis joue la bonne défense."],"steps":[{"t":"demo","moves":["e4","e5","Nf3","Nc6","Bc4","Nf6","Ng5","d5","exd5","Nxd5","Nxf7","Kxf7","Qf3+","Ke6","Nc3"],"notes":{"9":"Naturel… mais dangereux.","10":"Le sacrifice du Fegatello.","13":"Le roi noir est au centre, sous le feu. Très difficile à défendre en partie rapide."},"side":"b"},{"t":"line","side":"b","moves":["e4","e5","Nf3","Nc6","Bc4","Nf6","Ng5","d5","exd5","Na5","Bb5+","c6","dxc6","bxc6","Be2","h6","Nf3","e4","Ne5"],"notes":{"7":"Bloque le fou c4 : la bonne réponse à la menace Cxf7.","9":"Surtout pas Cxd5. Ca5 chasse le fou.","11":"Interpose en gagnant du temps.","13":"Un pion de moins, mais un gros développement.","15":"Chasse le cavalier.","17":"Les Noirs ont l'initiative : le gambit est pour toi !"}}]},{"id":"n3","title":"Contre 1.d4 : le Gambit Dame refusé","intro":["Avec les Noirs, tu peux jouer le Gambit Dame refusé : solide, et tu connais déjà les idées grâce aux leçons côté Blancs.","Joue les coups noirs."],"steps":[{"t":"line","side":"b","moves":["d4","d5","c4","e6","Nc3","Nf6","Bg5","Be7","e3","O-O","Nf3","Nbd7"],"notes":{"3":"Défend d5 : le Gambit Dame refusé.","5":"Développe et défend d5.","7":"Déjoue le clouage du cavalier f6.","9":"Roque rapide.","11":"Prépare ...c6, ...dxc4 et ...e5 pour libérer ton jeu. Et si les Blancs jouent Cxd5?, pense au piège de l'Éléphant !"}}]}]},{"id":"finir","title":"Finir tes parties","lessons":[{"id":"f1","title":"Le mat du couloir","intro":["Un roi roqué derrière ses trois pions est souvent enfermé : une tour ou une dame sur la dernière rangée, et c'est mat."],"steps":[{"t":"puzzle","fen":"6k1/5ppp/8/8/8/7P/1r3PP1/3R2K1 w - - 0 1","moves":["Rd8#"],"goal":"mate","prompt":"Mat en 1.","explain":"Td8# : le roi est bloqué par ses propres pions f7, g7, h7."},{"t":"quiz","q":"Comment éviter de subir le mat du couloir ?","choices":["Faire une « fenêtre » au roi (h3 ou g3) au bon moment","Ne jamais roquer","Laisser ses tours en a1 et h1"],"a":0,"explain":"Un petit coup de pion comme h3 donne une case de fuite au roi. Regarde : dans l'exercice, les Blancs avaient joué h3."}]},{"id":"f2","title":"Le mat à l'étouffée","intro":["Le roi est étouffé par ses propres pièces, et un cavalier donne le mat. Souvent précédé d'un sacrifice de dame !"],"steps":[{"t":"puzzle","fen":"5r1k/6pp/7N/8/2Q5/8/6PP/6K1 w - - 0 1","moves":["Qg8+","Rxg8","Nf7#"],"goal":"mate","prompt":"Mat en 2. Ose sacrifier ta dame.","explain":"Dg8+ ! La tour doit prendre (le roi ne peut pas, g8 est protégée par le cavalier). Puis Cf7# : le roi est étouffé."}]},{"id":"f3","title":"Mater avec la dame","intro":["Technique : place ta dame à un saut de cavalier du roi adverse pour le repousser vers le bord, puis amène ton roi.","Le danger n°1 : le pat. Si le roi adverse n'a plus aucun coup mais n'est pas en échec, c'est nulle !"],"steps":[{"t":"puzzle","fen":"k7/8/1K6/8/8/8/8/7Q w - - 0 1","moves":["Qh8#"],"goal":"mate","prompt":"Mat en 1 (il y a deux solutions).","explain":"Dh8# ou Db7# : ton roi en b6 contrôle les cases de fuite, la dame donne l'échec."},{"t":"quiz","fen":"k7/2Q5/1K6/8/8/8/8/8 b - - 0 1","q":"Les Noirs ont le trait. Quel est le résultat ?","choices":["Échec et mat, les Blancs gagnent","Pat : partie nulle !","Les Noirs jouent Rb8"],"a":1,"explain":"Le roi noir n'est pas en échec mais n'a aucune case : c'est pat. Avant chaque coup en finale, vérifie qu'il reste un coup à l'adversaire."}]},{"id":"f4","title":"Mater avec une tour","intro":["Ta tour coupe le roi adverse (« la boîte ») et rétrécit son espace rangée par rangée. Ton roi vient en face du sien.","Quand les deux rois se font face, l'échec de la tour sur le bord est mat."],"steps":[{"t":"puzzle","fen":"1k6/8/1K6/8/8/8/8/7R w - - 0 1","moves":["Rh8#"],"goal":"mate","prompt":"Les rois se font face. Mat en 1.","explain":"Th8# : la tour prend toute la 8e rangée, ton roi garde a7, b7 et c7."}]},{"id":"f5","title":"Roi et pion : l'opposition","intro":["Avec un pion de plus en finale, ton roi doit marcher DEVANT son pion.","L'opposition : quand les deux rois se font face avec une case entre eux, celui qui doit jouer est obligé de céder le passage."],"steps":[{"t":"puzzle","fen":"8/4k3/8/4PK2/8/8/8/8 b - - 0 1","moves":["Kf7"],"prompt":"Tu as les Noirs, avec un pion de moins. Un seul coup fait nulle : prends l'opposition !","explain":"Rf7 ! Les rois se font face (f5 et f7) et ce sont les Blancs qui doivent céder. Tout autre coup laisse le roi blanc avancer et le pion va à dame."},{"t":"quiz","q":"Dans une finale roi + pion contre roi, où doit aller ton roi ?","choices":["Derrière son pion","Devant son pion","Le plus loin possible"],"a":1,"explain":"Le roi ouvre la route au pion. Un roi devant son pion sur la 6e rangée gagne presque toujours."}]},{"id":"f6","title":"La règle du carré","intro":["Pour savoir si un roi rattrape un pion passé : trace un carré entre le pion et sa case de promotion.","Si le roi peut entrer dans ce carré (en tenant compte de qui a le trait), il rattrape le pion. Sinon, le pion fait dame."],"steps":[{"t":"quiz","fen":"8/8/8/P7/5k2/8/8/K7 b - - 0 1","q":"Les Noirs ont le trait. Le roi f4 rattrape-t-il le pion a5 ?","choices":["Oui","Non, le pion fait dame"],"a":1,"explain":"Le carré du pion a5 va de a5 à d8. Le roi f4 ne peut pas y entrer en un coup : le pion gagne la course."},{"t":"quiz","fen":"8/8/8/P7/3k4/8/8/K7 b - - 0 1","q":"Et maintenant, avec le roi en d4 ?","choices":["Oui, il le rattrape","Non, le pion fait dame"],"a":0,"explain":"Rc5 ou Rd5 entre dans le carré a5-d8 : le roi arrive à temps."}]},{"id":"f7","title":"Finales de tours : le pont de Lucena","intro":["Tour + pion contre tour : la position de Lucena se gagne en « construisant un pont » avec ta tour pour abriter ton roi des échecs.","En défense, retiens la position de Philidor : ta tour garde ta 3e rangée tant que le pion n'avance pas, puis va derrière pour donner des échecs."],"steps":[{"t":"demo","fen":"1K6/1P1k4/8/8/8/8/r7/2R5 w - - 0 1","moves":["Rd1+","Ke7","Rd4","Ra1","Kc7","Rc1+","Kb6","Rb1+","Kc6","Rc1+","Kb5","Rb1+","Rb4"],"notes":{"0":"On repousse d'abord le roi noir d'une colonne.","2":"Le pont ! La tour se place en 4e rangée.","4":"Le roi sort de sa cachette.","10":"Le roi s'approche de sa tour…","12":"…et la tour bloque l'échec : le pion va faire dame."}},{"t":"quiz","q":"En défense (position de Philidor), où va ta tour au départ ?","choices":["Sur ta 3e rangée, pour empêcher le roi adverse d'avancer","Collée à ton roi","Tout de suite derrière le pion adverse"],"a":0,"explain":"Tant que le pion n'est pas sur ta 3e rangée, ta tour la garde. Quand il avance, elle passe derrière et donne des échecs."}]},{"id":"f8","title":"Convertir un avantage","intro":["Avec du matériel en plus : échange les pièces, garde les pions. Moins il reste de pièces, plus ton avantage compte.","En finale, active ton roi : c'est une pièce forte quand les dames ont disparu."],"steps":[{"t":"quiz","q":"Tu as une pièce de plus au 30e coup. Quel est le plan le plus sûr ?","choices":["Échanger les pièces et simplifier","Éviter tous les échanges","Attaquer avec tous tes pions"],"a":0,"explain":"Chaque échange de pièces rapproche une finale facile à gagner et réduit le contre-jeu."},{"t":"quiz","q":"Les dames ont été échangées. Que fais-tu de ton roi ?","choices":["Il reste caché dans son coin","Il monte vers le centre","Il roque"],"a":1,"explain":"Sans dame en face, le roi ne risque plus le mat : il devient une pièce d'attaque."}]}]},{"id":"rapide","title":"Tes parties de 10 minutes","lessons":[{"id":"r1","title":"Gérer ton temps","intro":["Budget conseillé : environ 1 minute pour l'ouverture (tu la connais), 6 minutes pour le milieu de jeu, et garde 3 minutes pour la finale.","Joue vite les coups évidents, prends ton temps quand il y a des échecs, des captures ou des menaces.","Pas de pré-coups (premoves) au milieu de jeu : c'est la meilleure façon de laisser une pièce en prise."],"steps":[{"t":"quiz","q":"Il te reste 1 min 30 au 25e coup. Que fais-tu ?","choices":["Simplifier et jouer des coups sûrs","Calculer une combinaison compliquée","Lancer une attaque risquée"],"a":0,"explain":"Avec peu de temps, la position la plus simple est la meilleure : tu évites les gaffes et tu peux jouer vite."}]},{"id":"r2","title":"Apprendre de chaque partie","intro":["Après chaque partie : ouvre le Bilan de partie sur chess.com et cherche LE moment où l'évaluation a basculé.","Note en une phrase ce que tu as appris dans l'onglet Aujourd'hui. Colle la partie dans le Coach pour une explication en français."],"steps":[{"t":"quiz","q":"Après une défaite, le plus utile c'est…","choices":["Relancer une partie tout de suite","Trouver le coup qui a fait basculer la partie","Changer d'ouverture"],"a":1,"explain":"Une erreur comprise, c'est une erreur que tu ne referas pas. Une revanche énervée, c'est souvent une deuxième défaite."}]}]}],"videos":[{"id":"IC3BMNKU494","title":"Bloqué à 1000 Elo : Blitzstream résout le problème de tous les débutants","by":"Blitzstream","m":"bases"},{"id":"G_RGvfVGKMk","title":"Débuter aux échecs : vos ouvertures pour la vie (Blanc & Noir)","by":"Blitzstream Facile","m":"bases"},{"id":"fnOmfAFTrEY","title":"Mes conseils pour progresser aux échecs","by":"Blitzstream","m":"bases"},{"id":"qp3ejyScjtY","title":"Neuf armes tactiques pour gagner aux échecs","m":"tactique"},{"id":"I2J7oFvUN5M","title":"Cours sur les bases des échecs : le clouage","m":"tactique"},{"id":"kKNWrfx5JJk","title":"Initiation : fourchette, clouage, échec double, enfilade","m":"tactique"},{"id":"WNjzdrRwPvU","title":"Gagne tout avec le Gambit Dame (jusqu'à 1600 Elo)","m":"gambit-dame"},{"id":"t_26X8owFj8","title":"Les 5 meilleurs pièges d'ouverture dans le Gambit Dame","m":"gambit-dame"},{"id":"KSXg801X8Lg","title":"Le piège du Gambit Dame le plus populaire pour les débutants","m":"gambit-dame"},{"id":"DV1TrVzK01k","title":"Comprendre les plans stratégiques de 1.d4 pour les 2 couleurs","m":"gambit-dame"},{"id":"Q72A-RtPOBY","title":"Une stratégie à connaître : l'attaque de minorité","m":"gambit-dame"},{"id":"5_d3NArXpL8","title":"Gambit Dame refusé, variante d'échange : les plans détaillés","m":"gambit-dame"},{"id":"-YoWAji75m0","title":"Piège d'ouverture : la défense Slave","m":"gambit-dame"},{"id":"rtYxh1Yw27o","title":"Gambit Dame accepté : ce 1600 Elo veut tout manger","m":"gambit-dame"},{"id":"FBIwW5rTk20","title":"Gambit Evans : variante agressive de l'Italienne","m":"gambits"},{"id":"VUz4towUvDE","title":"Gambit Evans : test en direct contre un 1500 Elo","m":"gambits"},{"id":"saXaZ_Vsqig","title":"Le Gambit Écossais expliqué par le GM Anthony Wirig","m":"gambits"},{"id":"QadCazm-ytE","title":"Le Gambit Smith-Morra, ça décape !","m":"gambits"},{"id":"-m_oNZnQoYI","title":"Comment jouer contre le Gambit Dame ?","m":"noirs"},{"id":"SZOp1yZPzXw","title":"Devenez un crack de l'échec et mat !","m":"finir"},{"id":"qUtbLjjc7rY","title":"Les 3 mats élémentaires à maîtriser quand on débute","m":"finir"},{"id":"Vr3Peu1hOOc","title":"Tableaux de mat #1 : le mat du couloir","m":"finir"},{"id":"TTqyaQnOp10","title":"Finale roi et pion contre roi (GM Eloi Relange)","m":"finir"},{"id":"QNPBKK_6k9M","title":"La base des finales de tours : Philidor et Lucena","m":"finir"},{"id":"ld_wGaZ1yOU","title":"10 minutes K.O. : rapide pédagogique","m":"rapide"},{"id":"IBwHBS5ynrE","title":"Parties pédagogiques : j'explique tous mes coups (800-1200)","by":"Blitzstream","m":"rapide"}]}
+{
+ "modules": [
+  {
+   "id": "bases",
+   "title": "Les bases qui font gagner",
+   "lessons": [
+    {
+     "id": "b1",
+     "title": "La routine anti-gaffe",
+     "intro": [
+      "À ton niveau, la plupart des parties se perdent sur une pièce laissée en prise, pas sur une ouverture mal connue.",
+      "Avant chaque coup, fais la routine É-C-M : Échecs (quels échecs je peux donner ou subir ?), Captures (qu'est-ce qui peut être pris ?), Menaces (que veut faire l'adversaire avec son dernier coup ?).",
+      "Valeur des pièces : pion 1, cavalier 3, fou 3, tour 5, dame 9."
+     ],
+     "steps": [
+      {
+       "t": "puzzle",
+       "pre": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nc6",
+        "d4",
+        "exd4",
+        "Nxd4",
+        "Qg5"
+       ],
+       "moves": [
+        "Bxg5"
+       ],
+       "prompt": "Les Noirs viennent de jouer ...Dg5. Fais la routine : C comme Captures !",
+       "explain": "Le fou c1 voit g5 depuis que le pion d est parti. Une dame gratuite : c'est exactement ce que la routine É-C-M t'aide à voir."
+      },
+      {
+       "t": "quiz",
+       "q": "Tu donnes ta tour contre un fou et un pion. Bonne affaire ?",
+       "choices": [
+        "Oui, tu gagnes 1 point",
+        "Non, tu perds 1 point (5 contre 3 + 1)",
+        "C'est parfaitement égal"
+       ],
+       "a": 1,
+       "explain": "Tour = 5, fou + pion = 4. Tu perds un point de matériel, sauf si tu gagnes autre chose (une attaque, un mat)."
+      }
+     ],
+     "tg": [
+      "gaffes"
+     ]
+    },
+    {
+     "id": "b2",
+     "title": "Les 3 principes d'ouverture",
+     "intro": [
+      "1. Occupe le centre avec tes pions (e4, d4 avec les Blancs ; e5, d5 avec les Noirs).",
+      "2. Sors tes cavaliers et tes fous avant ta dame, et ne joue pas deux fois la même pièce sans raison.",
+      "3. Roque tôt, avant le 10e coup.",
+      "Joue les coups blancs de ce modèle : chaque coup suit un principe."
+     ],
+     "steps": [
+      {
+       "t": "line",
+       "side": "w",
+       "moves": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nc6",
+        "Bc4",
+        "Bc5",
+        "c3",
+        "Nf6",
+        "d3",
+        "d6",
+        "O-O",
+        "O-O"
+       ],
+       "notes": {
+        "0": "Un pion au centre, qui ouvre la route au fou et à la dame.",
+        "2": "Le cavalier sort ET attaque e5.",
+        "4": "Le fou vise f7, la case faible à côté du roi noir.",
+        "6": "Prépare d4 plus tard pour prendre tout le centre.",
+        "8": "Solide : protège e4 et libère le fou c1.",
+        "10": "Roi à l'abri et tour activée. Ouverture réussie !"
+       }
+      },
+      {
+       "t": "quiz",
+       "q": "Laquelle de ces habitudes est mauvaise dans l'ouverture ?",
+       "choices": [
+        "Sortir la dame dès le 2e coup",
+        "Roquer avant le 10e coup",
+        "Développer les cavaliers vers le centre"
+       ],
+       "a": 0,
+       "explain": "Une dame sortie trop tôt se fait chasser par les pièces adverses, qui se développent en gagnant du temps."
+      }
+     ],
+     "tg": [
+      "ouverture"
+     ]
+    },
+    {
+     "id": "b3",
+     "title": "Ne jamais subir le coup du berger",
+     "intro": [
+      "Le coup du berger, c'est la dame en h5 (ou f3) et le fou en c4 qui visent f7 : mat en 4 coups.",
+      "La parade est simple : défendre f7 tout en chassant la dame avec gain de temps."
+     ],
+     "steps": [
+      {
+       "t": "demo",
+       "moves": [
+        "e4",
+        "e5",
+        "Bc4",
+        "Nc6",
+        "Qh5",
+        "Nf6",
+        "Qxf7#"
+       ],
+       "notes": {
+        "4": "Double menace : sur e5 et surtout sur f7.",
+        "5": "Erreur ! Le cavalier attaque la dame mais oublie f7.",
+        "6": "Mat : f7 n'était défendu que par le roi."
+       },
+       "bad": [
+        5
+       ]
+      },
+      {
+       "t": "line",
+       "side": "b",
+       "moves": [
+        "e4",
+        "e5",
+        "Bc4",
+        "Nc6",
+        "Qh5",
+        "g6",
+        "Qf3",
+        "Nf6"
+       ],
+       "notes": {
+        "5": "g6 chasse la dame ET ferme la diagonale h5-f7.",
+        "7": "Le cavalier bloque la colonne f : plus de mat. Les Blancs ont perdu du temps avec leur dame."
+       }
+      }
+     ],
+     "tg": [
+      "berger"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tactique",
+   "title": "Les tactiques",
+   "lessons": [
+    {
+     "id": "t1",
+     "title": "La fourchette",
+     "intro": [
+      "Une fourchette, c'est une pièce qui attaque deux cibles en même temps. L'adversaire ne peut en sauver qu'une.",
+      "Le cavalier est le champion des fourchettes, surtout quand il donne échec en même temps."
+     ],
+     "steps": [
+      {
+       "t": "puzzle",
+       "fen": "r5k1/pp3ppp/2q5/3N4/8/8/PP3PPP/R3R1K1 w - - 0 1",
+       "moves": [
+        "Ne7+",
+        "Kf8",
+        "Nxc6"
+       ],
+       "prompt": "Les Blancs jouent. Trouve la fourchette du cavalier.",
+       "explain": "Ce7+ attaque le roi g8 et la dame c6 d'un seul coup. Le roi doit bouger, la dame tombe."
+      },
+      {
+       "t": "puzzle",
+       "fen": "r5k1/p5pp/8/7n/8/8/P5PP/3Q2K1 w - - 0 1",
+       "moves": [
+        "Qd5+",
+        "Kh8",
+        "Qxa8+"
+       ],
+       "prompt": "La dame aussi fait des fourchettes. Trouve l'échec qui gagne une tour.",
+       "explain": "Dd5+ vise le roi g8 et la tour a8 sur deux diagonales. Après le déplacement du roi, Dxa8."
+      }
+     ],
+     "tg": [
+      "fourchette",
+      "tactique"
+     ]
+    },
+    {
+     "id": "t2",
+     "title": "Le clouage",
+     "intro": [
+      "Une pièce clouée ne peut pas bouger sans exposer une pièce plus précieuse derrière elle.",
+      "Clouée au roi, elle ne peut plus bouger du tout : c'est un clouage absolu. Clouée à la dame, elle peut bouger, mais ça coûte cher."
+     ],
+     "steps": [
+      {
+       "t": "puzzle",
+       "fen": "r3k2r/pp1q1ppp/4p3/2p5/3P4/2NB4/PPP2PPP/R4RK1 w kq - 0 1",
+       "moves": [
+        "Bb5",
+        "Qxb5",
+        "Nxb5"
+       ],
+       "prompt": "La dame noire et le roi sont sur la même diagonale. Profite-en.",
+       "explain": "Fb5 cloue la dame au roi : elle ne peut pas s'enfuir. Elle se donne contre un fou."
+      }
+     ],
+     "tg": [
+      "clouage",
+      "tactique"
+     ]
+    },
+    {
+     "id": "t3",
+     "title": "L'enfilade",
+     "intro": [
+      "L'enfilade est l'inverse du clouage : tu attaques la pièce la plus précieuse en premier (souvent le roi). Elle doit bouger, et tu prends la pièce cachée derrière."
+     ],
+     "steps": [
+      {
+       "t": "puzzle",
+       "fen": "8/8/r2k4/5p2/8/8/5PP1/6KR w - - 0 1",
+       "moves": [
+        "Rh6+",
+        "Kd5",
+        "Rxa6"
+       ],
+       "prompt": "Le roi noir et sa tour sont sur la même rangée. Enfile-les !",
+       "explain": "Th6+ : le roi doit quitter la 6e rangée, et la tour a6 n'est plus protégée."
+      }
+     ],
+     "tg": [
+      "tactique"
+     ]
+    },
+    {
+     "id": "t4",
+     "title": "L'attaque à la découverte",
+     "intro": [
+      "Quand une pièce bouge et démasque l'attaque d'une autre pièce derrière elle, tu fais deux menaces en un seul coup.",
+      "Si la pièce qui bouge donne échec, l'adversaire n'a pas le temps de sauver l'autre cible."
+     ],
+     "steps": [
+      {
+       "t": "puzzle",
+       "fen": "5rk1/4qppp/8/8/4B3/8/5PPP/1N2R1K1 w - - 0 1",
+       "moves": [
+        "Bxh7+",
+        "Kxh7",
+        "Rxe7"
+       ],
+       "prompt": "Ton fou bloque la tour e1 qui vise la dame e7. Fais-le bouger… avec échec.",
+       "explain": "Fxh7+ ! Le roi doit répondre à l'échec, et la tour e1 prend la dame e7."
+      },
+      {
+       "t": "quiz",
+       "q": "Contre un échec double (deux pièces qui donnent échec), quelle est la seule défense ?",
+       "choices": [
+        "Déplacer le roi",
+        "Prendre une des deux pièces",
+        "Interposer une pièce"
+       ],
+       "a": 0,
+       "explain": "On ne peut ni prendre ni bloquer deux pièces à la fois : seul le roi peut bouger."
+      }
+     ],
+     "tg": [
+      "decouverte",
+      "tactique"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gambit-dame",
+   "title": "Le Gambit Dame (Blancs)",
+   "lessons": [
+    {
+     "id": "g1",
+     "title": "L'idée du Gambit Dame",
+     "intro": [
+      "1.d4 d5 2.c4 : tu proposes le pion c4 pour détourner le pion d5 du centre.",
+      "Ce n'est pas un vrai sacrifice : si les Noirs prennent, tu récupères presque toujours le pion.",
+      "Ton plan : dominer le centre, développer vite, roquer, puis pousser e4 quand c'est possible."
+     ],
+     "steps": [
+      {
+       "t": "line",
+       "side": "w",
+       "moves": [
+        "d4",
+        "d5",
+        "c4"
+       ],
+       "notes": {
+        "0": "Le pion d4 contrôle e5 et c5.",
+        "2": "Le gambit : c4 attaque d5. Si ...dxc4, tu auras le centre."
+       }
+      },
+      {
+       "t": "quiz",
+       "q": "Après 2...dxc4, pourquoi les Blancs ne s'inquiètent pas ?",
+       "choices": [
+        "Ils récupèrent le pion avec e3 puis Fxc4",
+        "Ils sont déjà perdants",
+        "Il faut jouer b3 tout de suite"
+       ],
+       "a": 0,
+       "explain": "e3 libère le fou f1 qui reprend en c4 : pion récupéré et pièce développée."
+      }
+     ],
+     "tg": [
+      "gd"
+     ]
+    },
+    {
+     "id": "g2",
+     "title": "Gambit Dame refusé : le modèle",
+     "intro": [
+      "Le plus souvent, les Noirs défendent d5 avec ...e6 : c'est le Gambit Dame refusé.",
+      "Joue le schéma classique : cavaliers en c3 et f3, fou en g5, e3, tour en c1."
+     ],
+     "steps": [
+      {
+       "t": "line",
+       "side": "w",
+       "moves": [
+        "d4",
+        "d5",
+        "c4",
+        "e6",
+        "Nc3",
+        "Nf6",
+        "Bg5",
+        "Be7",
+        "e3",
+        "O-O",
+        "Nf3",
+        "Nbd7",
+        "Rc1",
+        "c6",
+        "Bd3",
+        "dxc4",
+        "Bxc4"
+       ],
+       "notes": {
+        "4": "Encore plus de pression sur d5.",
+        "6": "Cloue le cavalier f6 à la dame d8.",
+        "8": "Libère le fou f1.",
+        "10": "Tout se développe vers le centre.",
+        "12": "La tour se place sur la colonne c, qui va s'ouvrir.",
+        "14": "Si les Noirs prennent en c4, le fou reprend.",
+        "16": "Le fou n'a bougé qu'une fois pour arriver en c4 : tu as gagné du temps."
+       }
+      }
+     ],
+     "tg": [
+      "gd"
+     ]
+    },
+    {
+     "id": "g3",
+     "title": "Le piège de l'Éléphant",
+     "intro": [
+      "Un piège classique où les Blancs croient gagner un pion… et perdent une pièce.",
+      "Regarde, puis réponds à la question pour ne jamais tomber dedans."
+     ],
+     "steps": [
+      {
+       "t": "demo",
+       "moves": [
+        "d4",
+        "d5",
+        "c4",
+        "e6",
+        "Nc3",
+        "Nf6",
+        "Bg5",
+        "Nbd7",
+        "cxd5",
+        "exd5",
+        "Nxd5",
+        "Nxd5",
+        "Bxd8",
+        "Bb4+",
+        "Qd2",
+        "Bxd2+",
+        "Kxd2",
+        "Kxd8"
+       ],
+       "bad": [
+        10
+       ],
+       "notes": {
+        "7": "Le pion d5 semble faible… c'est un appât.",
+        "10": "Erreur ! On croit que le cavalier f6 est cloué.",
+        "11": "Il ne l'était pas vraiment : le cavalier abandonne sa dame !",
+        "12": "Les Blancs prennent la dame…",
+        "13": "…mais cet échec du fou récupère tout.",
+        "17": "Bilan : les Noirs ont une pièce de plus. Un clouage sur la dame n'est pas absolu."
+       }
+      },
+      {
+       "t": "quiz",
+       "q": "Après 5.cxd5 exd5, quel coup perd une pièce ?",
+       "choices": [
+        "6.Cxd5",
+        "6.e3",
+        "6.Cf3"
+       ],
+       "a": 0,
+       "explain": "6.Cxd5?? Cxd5 ! 7.Fxd8 Fb4+ et les Noirs récupèrent la dame avec une pièce de plus.",
+       "pre": [
+        "d4",
+        "d5",
+        "c4",
+        "e6",
+        "Nc3",
+        "Nf6",
+        "Bg5",
+        "Nbd7",
+        "cxd5",
+        "exd5"
+       ]
+      }
+     ],
+     "tg": [
+      "elephant",
+      "gd"
+     ]
+    },
+    {
+     "id": "g4",
+     "title": "Gambit accepté : punir ...b5",
+     "intro": [
+      "Si les Noirs prennent en c4 puis s'accrochent au pion avec ...b5, ils affaiblissent la grande diagonale vers a8.",
+      "Joue la punition."
+     ],
+     "steps": [
+      {
+       "t": "line",
+       "side": "w",
+       "moves": [
+        "d4",
+        "d5",
+        "c4",
+        "dxc4",
+        "e3",
+        "b5",
+        "a4",
+        "c6",
+        "axb5",
+        "cxb5",
+        "Qf3"
+       ],
+       "notes": {
+        "4": "Menace Fxc4 : le pion va revenir.",
+        "6": "On attaque le soutien du pion c4.",
+        "8": "La colonne a s'ouvre pour ta tour a1.",
+        "10": "Double attaque sur la tour a8 (dame + tour a1). Les Noirs perdent du matériel."
+       }
+      }
+     ],
+     "tg": [
+      "gda"
+     ]
+    },
+    {
+     "id": "g5",
+     "title": "La défense Slave",
+     "intro": [
+      "Avec 2...c6, les Noirs défendent d5 par un pion sans enfermer leur fou c8. C'est solide.",
+      "Ton plan : récupérer le pion c4, roquer, puis pousser e4."
+     ],
+     "steps": [
+      {
+       "t": "line",
+       "side": "w",
+       "moves": [
+        "d4",
+        "d5",
+        "c4",
+        "c6",
+        "Nf3",
+        "Nf6",
+        "Nc3",
+        "dxc4",
+        "a4",
+        "Bf5",
+        "e3",
+        "e6",
+        "Bxc4",
+        "Bb4",
+        "O-O",
+        "O-O",
+        "Qe2"
+       ],
+       "notes": {
+        "8": "Empêche ...b5, qui permettrait de garder le pion.",
+        "12": "Pion récupéré, fou développé.",
+        "14": "Roi à l'abri.",
+        "16": "Prépare e4 : le plan principal des Blancs."
+       }
+      }
+     ],
+     "tg": [
+      "slave"
+     ]
+    },
+    {
+     "id": "g6",
+     "title": "Contre-gambit Albin et piège de Lasker",
+     "intro": [
+      "Les Noirs peuvent répondre au gambit par un gambit : 2...e5, le contre-gambit Albin.",
+      "Le pion d4 noir est plus dangereux qu'il n'en a l'air. Regarde d'abord le piège, puis joue la bonne réponse."
+     ],
+     "steps": [
+      {
+       "t": "demo",
+       "moves": [
+        "d4",
+        "d5",
+        "c4",
+        "e5",
+        "dxe5",
+        "d4",
+        "e3",
+        "Bb4+",
+        "Bd2",
+        "dxe3",
+        "Bxb4",
+        "exf2+",
+        "Ke2",
+        "fxg1=N+"
+       ],
+       "bad": [
+        10
+       ],
+       "notes": {
+        "6": "Imprécis : ce coup ouvre la porte au piège.",
+        "10": "La gaffe : le fou b4 est pris, mais…",
+        "11": "…le pion avance avec échec.",
+        "13": "Promotion en CAVALIER avec échec ! Les Noirs vont gagner énormément de matériel."
+       }
+      },
+      {
+       "t": "line",
+       "side": "w",
+       "moves": [
+        "d4",
+        "d5",
+        "c4",
+        "e5",
+        "dxe5",
+        "d4",
+        "Nf3",
+        "Nc6",
+        "g3"
+       ],
+       "notes": {
+        "4": "Prends le pion.",
+        "6": "Le bon coup : on développe et on protège e5. Pas de e3 !",
+        "8": "Le fou ira en g2. Tu rendras parfois le pion pour un jeu excellent."
+       }
+      }
+     ],
+     "tg": [
+      "albin"
+     ]
+    },
+    {
+     "id": "g7",
+     "title": "Le grand plan : l'attaque de minorité",
+     "intro": [
+      "Dans la variante d'échange (cxd5 exd5), les Blancs ont 2 pions (a, b) contre 3 pions noirs (a, b, c) sur l'aile dame.",
+      "Le plan : pousser b4-b5 pour attaquer le pion c6 et laisser aux Noirs un pion faible. C'est le plan n°1 du Gambit Dame."
+     ],
+     "steps": [
+      {
+       "t": "demo",
+       "moves": [
+        "d4",
+        "d5",
+        "c4",
+        "e6",
+        "Nc3",
+        "Nf6",
+        "cxd5",
+        "exd5",
+        "Bg5",
+        "c6",
+        "e3",
+        "Be7",
+        "Bd3",
+        "Nbd7",
+        "Qc2",
+        "O-O",
+        "Nf3",
+        "Re8",
+        "O-O",
+        "Nf8",
+        "Rab1",
+        "Ng6",
+        "b4",
+        "a6",
+        "a4",
+        "Be6",
+        "b5"
+       ],
+       "notes": {
+        "6": "La variante d'échange : structure fixée.",
+        "14": "La dame vise h7 et soutient le plan.",
+        "20": "La tour se place derrière le pion b : le signal de départ.",
+        "22": "C'est parti : b4…",
+        "24": "…a4 pour soutenir b5…",
+        "26": "b5 ! Après bxc6 ou axb5, les Noirs gardent un pion faible en c6 ou d5."
+       }
+      }
+     ],
+     "tg": [
+      "minorite",
+      "gd",
+      "milieu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gambits",
+   "title": "D'autres gambits (Blancs)",
+   "lessons": [
+    {
+     "id": "x1",
+     "title": "Le Gambit Evans",
+     "intro": [
+      "Une arme contre l'Italienne (3...Fc5). Tu donnes le pion b4 pour gagner du temps et prendre le centre.",
+      "Il a été joué par les plus grands, de Morphy à Kasparov."
+     ],
+     "steps": [
+      {
+       "t": "line",
+       "side": "w",
+       "moves": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nc6",
+        "Bc4",
+        "Bc5",
+        "b4",
+        "Bxb4",
+        "c3",
+        "Ba5",
+        "d4",
+        "exd4",
+        "O-O"
+       ],
+       "notes": {
+        "6": "Le sacrifice : un pion contre du temps.",
+        "8": "Chasse le fou en gagnant un temps et prépare d4.",
+        "10": "Centre ouvert : tes pièces vont plus vite que les siennes.",
+        "12": "Roi à l'abri, la tour arrive en e1. Ton avance de développement vaut le pion."
+       }
+      }
+     ],
+     "tg": [
+      "evans",
+      "italienne"
+     ]
+    },
+    {
+     "id": "x2",
+     "title": "Le Gambit Écossais",
+     "intro": [
+      "Contre 1...e5 2...Cc6 : 3.d4 puis 4.Fc4. Simple à jouer et dangereux pour l'adversaire.",
+      "Au lieu de reprendre le pion tout de suite, tu développes et tu vises f7."
+     ],
+     "steps": [
+      {
+       "t": "line",
+       "side": "w",
+       "moves": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nc6",
+        "d4",
+        "exd4",
+        "Bc4",
+        "Nf6",
+        "e5",
+        "d5",
+        "Bb5",
+        "Ne4",
+        "Nxd4",
+        "Bd7",
+        "Bxc6",
+        "bxc6",
+        "O-O"
+       ],
+       "notes": {
+        "4": "On ouvre le centre tout de suite.",
+        "6": "Développe et vise f7.",
+        "8": "Chasse le cavalier f6.",
+        "10": "Cloue le cavalier c6.",
+        "12": "Pion récupéré.",
+        "16": "Développement fini, structure noire abîmée (pions c doublés)."
+       }
+      }
+     ],
+     "tg": [
+      "ecossais"
+     ]
+    },
+    {
+     "id": "x3",
+     "title": "Le Gambit Smith-Morra",
+     "intro": [
+      "Contre la Sicilienne (1...c5), tu donnes un pion pour ouvrir les colonnes c et d et développer très vite.",
+      "Très efficace jusqu'à 1500-1800 Elo."
+     ],
+     "steps": [
+      {
+       "t": "line",
+       "side": "w",
+       "moves": [
+        "e4",
+        "c5",
+        "d4",
+        "cxd4",
+        "c3",
+        "dxc3",
+        "Nxc3",
+        "Nc6",
+        "Nf3",
+        "d6",
+        "Bc4",
+        "e6",
+        "O-O",
+        "Nf6",
+        "Qe2",
+        "Be7",
+        "Rd1"
+       ],
+       "notes": {
+        "4": "Le gambit.",
+        "6": "Un pion de moins, mais trois pièces prêtes à sortir.",
+        "10": "Vise e6 et f7.",
+        "14": "Prépare Td1 contre le pion d6.",
+        "16": "Tour sur la colonne d ouverte : pression maximale sur d6."
+       }
+      }
+     ],
+     "tg": [
+      "morra",
+      "sicilienne-b"
+     ]
+    },
+    {
+     "id": "x4",
+     "title": "Bien jouer un gambit",
+     "intro": [
+      "Un gambit, c'est un pion contre du temps. Si tu perds ce temps, tu as juste un pion de moins.",
+      "Règles : développe une pièce par coup, roque vite, ouvre des lignes vers le roi adverse, et n'aie pas peur de rendre du matériel pour garder l'initiative."
+     ],
+     "steps": [
+      {
+       "t": "quiz",
+       "q": "Tu as joué un gambit et ton adversaire a pris le pion. Quel est le meilleur réflexe ?",
+       "choices": [
+        "Récupérer le pion tout de suite, quitte à perdre du temps",
+        "Développer vite et ouvrir des lignes",
+        "Sortir la dame pour attaquer"
+       ],
+       "a": 1,
+       "explain": "Le gambit ne marche que si tu utilises l'avance de développement que tu as payée."
+      },
+      {
+       "t": "quiz",
+       "q": "Face au gambit de ton adversaire, quelle attitude est la plus sûre ?",
+       "choices": [
+        "Garder le pion à tout prix",
+        "Développer et rendre le pion si besoin",
+        "Ne jamais prendre un pion offert"
+       ],
+       "a": 1,
+       "explain": "Prendre est souvent bien, mais s'accrocher au pion coûte du temps (voir ...b5 dans le Gambit Dame accepté)."
+      }
+     ],
+     "tg": [
+      "gambit"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "noirs",
+   "title": "Avec les Noirs",
+   "lessons": [
+    {
+     "id": "n1",
+     "title": "Contre 1.e4 : l'Italienne",
+     "intro": [
+      "Réponds 1...e5 et développe de façon symétrique et solide. Joue les coups noirs."
+     ],
+     "steps": [
+      {
+       "t": "line",
+       "side": "b",
+       "moves": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nc6",
+        "Bc4",
+        "Bc5",
+        "c3",
+        "Nf6",
+        "d3",
+        "d6",
+        "O-O",
+        "O-O"
+       ],
+       "notes": {
+        "1": "Toi aussi, un pion au centre.",
+        "3": "Défend e5 en développant.",
+        "5": "Le fou vise f2, la case faible des Blancs.",
+        "7": "Attaque e4.",
+        "9": "Soutient e5 et libère le fou c8.",
+        "11": "Roi en sécurité : position égale et confortable."
+       }
+      }
+     ],
+     "tg": [
+      "noirs-e4"
+     ]
+    },
+    {
+     "id": "n2",
+     "title": "Contre le Fegatello (Cg5)",
+     "intro": [
+      "Après 3...Cf6, les Blancs jouent souvent 4.Cg5 pour attaquer f7. Il existe une seule bonne méthode.",
+      "Regarde d'abord la mauvaise reprise, puis joue la bonne défense."
+     ],
+     "steps": [
+      {
+       "t": "demo",
+       "moves": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nc6",
+        "Bc4",
+        "Nf6",
+        "Ng5",
+        "d5",
+        "exd5",
+        "Nxd5",
+        "Nxf7",
+        "Kxf7",
+        "Qf3+",
+        "Ke6",
+        "Nc3"
+       ],
+       "notes": {
+        "9": "Naturel… mais dangereux.",
+        "10": "Le sacrifice du Fegatello.",
+        "13": "Le roi noir est au centre, sous le feu. Très difficile à défendre en partie rapide."
+       },
+       "side": "b"
+      },
+      {
+       "t": "line",
+       "side": "b",
+       "moves": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nc6",
+        "Bc4",
+        "Nf6",
+        "Ng5",
+        "d5",
+        "exd5",
+        "Na5",
+        "Bb5+",
+        "c6",
+        "dxc6",
+        "bxc6",
+        "Be2",
+        "h6",
+        "Nf3",
+        "e4",
+        "Ne5"
+       ],
+       "notes": {
+        "7": "Bloque le fou c4 : la bonne réponse à la menace Cxf7.",
+        "9": "Surtout pas Cxd5. Ca5 chasse le fou.",
+        "11": "Interpose en gagnant du temps.",
+        "13": "Un pion de moins, mais un gros développement.",
+        "15": "Chasse le cavalier.",
+        "17": "Les Noirs ont l'initiative : le gambit est pour toi !"
+       }
+      }
+     ],
+     "tg": [
+      "deuxcav",
+      "noirs-e4"
+     ]
+    },
+    {
+     "id": "n3",
+     "title": "Contre 1.d4 : le Gambit Dame refusé",
+     "intro": [
+      "Avec les Noirs, tu peux jouer le Gambit Dame refusé : solide, et tu connais déjà les idées grâce aux leçons côté Blancs.",
+      "Joue les coups noirs."
+     ],
+     "steps": [
+      {
+       "t": "line",
+       "side": "b",
+       "moves": [
+        "d4",
+        "d5",
+        "c4",
+        "e6",
+        "Nc3",
+        "Nf6",
+        "Bg5",
+        "Be7",
+        "e3",
+        "O-O",
+        "Nf3",
+        "Nbd7"
+       ],
+       "notes": {
+        "3": "Défend d5 : le Gambit Dame refusé.",
+        "5": "Développe et défend d5.",
+        "7": "Déjoue le clouage du cavalier f6.",
+        "9": "Roque rapide.",
+        "11": "Prépare ...c6, ...dxc4 et ...e5 pour libérer ton jeu. Et si les Blancs jouent Cxd5?, pense au piège de l'Éléphant !"
+       }
+      }
+     ],
+     "tg": [
+      "noirs-d4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "finir",
+   "title": "Finir tes parties",
+   "lessons": [
+    {
+     "id": "f1",
+     "title": "Le mat du couloir",
+     "intro": [
+      "Un roi roqué derrière ses trois pions est souvent enfermé : une tour ou une dame sur la dernière rangée, et c'est mat."
+     ],
+     "steps": [
+      {
+       "t": "puzzle",
+       "fen": "6k1/5ppp/8/8/8/7P/1r3PP1/3R2K1 w - - 0 1",
+       "moves": [
+        "Rd8#"
+       ],
+       "goal": "mate",
+       "prompt": "Mat en 1.",
+       "explain": "Td8# : le roi est bloqué par ses propres pions f7, g7, h7."
+      },
+      {
+       "t": "quiz",
+       "q": "Comment éviter de subir le mat du couloir ?",
+       "choices": [
+        "Faire une « fenêtre » au roi (h3 ou g3) au bon moment",
+        "Ne jamais roquer",
+        "Laisser ses tours en a1 et h1"
+       ],
+       "a": 0,
+       "explain": "Un petit coup de pion comme h3 donne une case de fuite au roi. Regarde : dans l'exercice, les Blancs avaient joué h3."
+      }
+     ],
+     "tg": [
+      "couloir",
+      "mat"
+     ]
+    },
+    {
+     "id": "f2",
+     "title": "Le mat à l'étouffée",
+     "intro": [
+      "Le roi est étouffé par ses propres pièces, et un cavalier donne le mat. Souvent précédé d'un sacrifice de dame !"
+     ],
+     "steps": [
+      {
+       "t": "puzzle",
+       "fen": "5r1k/6pp/7N/8/2Q5/8/6PP/6K1 w - - 0 1",
+       "moves": [
+        "Qg8+",
+        "Rxg8",
+        "Nf7#"
+       ],
+       "goal": "mate",
+       "prompt": "Mat en 2. Ose sacrifier ta dame.",
+       "explain": "Dg8+ ! La tour doit prendre (le roi ne peut pas, g8 est protégée par le cavalier). Puis Cf7# : le roi est étouffé."
+      }
+     ],
+     "tg": [
+      "etouffee",
+      "mat"
+     ]
+    },
+    {
+     "id": "f3",
+     "title": "Mater avec la dame",
+     "intro": [
+      "Technique : place ta dame à un saut de cavalier du roi adverse pour le repousser vers le bord, puis amène ton roi.",
+      "Le danger n°1 : le pat. Si le roi adverse n'a plus aucun coup mais n'est pas en échec, c'est nulle !"
+     ],
+     "steps": [
+      {
+       "t": "puzzle",
+       "fen": "k7/8/1K6/8/8/8/8/7Q w - - 0 1",
+       "moves": [
+        "Qh8#"
+       ],
+       "goal": "mate",
+       "prompt": "Mat en 1 (il y a deux solutions).",
+       "explain": "Dh8# ou Db7# : ton roi en b6 contrôle les cases de fuite, la dame donne l'échec."
+      },
+      {
+       "t": "quiz",
+       "fen": "k7/2Q5/1K6/8/8/8/8/8 b - - 0 1",
+       "q": "Les Noirs ont le trait. Quel est le résultat ?",
+       "choices": [
+        "Échec et mat, les Blancs gagnent",
+        "Pat : partie nulle !",
+        "Les Noirs jouent Rb8"
+       ],
+       "a": 1,
+       "explain": "Le roi noir n'est pas en échec mais n'a aucune case : c'est pat. Avant chaque coup en finale, vérifie qu'il reste un coup à l'adversaire."
+      }
+     ],
+     "tg": [
+      "mat-piece",
+      "mat"
+     ]
+    },
+    {
+     "id": "f4",
+     "title": "Mater avec une tour",
+     "intro": [
+      "Ta tour coupe le roi adverse (« la boîte ») et rétrécit son espace rangée par rangée. Ton roi vient en face du sien.",
+      "Quand les deux rois se font face, l'échec de la tour sur le bord est mat."
+     ],
+     "steps": [
+      {
+       "t": "puzzle",
+       "fen": "1k6/8/1K6/8/8/8/8/7R w - - 0 1",
+       "moves": [
+        "Rh8#"
+       ],
+       "goal": "mate",
+       "prompt": "Les rois se font face. Mat en 1.",
+       "explain": "Th8# : la tour prend toute la 8e rangée, ton roi garde a7, b7 et c7."
+      }
+     ],
+     "tg": [
+      "mat-piece",
+      "mat"
+     ]
+    },
+    {
+     "id": "f5",
+     "title": "Roi et pion : l'opposition",
+     "intro": [
+      "Avec un pion de plus en finale, ton roi doit marcher DEVANT son pion.",
+      "L'opposition : quand les deux rois se font face avec une case entre eux, celui qui doit jouer est obligé de céder le passage."
+     ],
+     "steps": [
+      {
+       "t": "puzzle",
+       "fen": "8/4k3/8/4PK2/8/8/8/8 b - - 0 1",
+       "moves": [
+        "Kf7"
+       ],
+       "prompt": "Tu as les Noirs, avec un pion de moins. Un seul coup fait nulle : prends l'opposition !",
+       "explain": "Rf7 ! Les rois se font face (f5 et f7) et ce sont les Blancs qui doivent céder. Tout autre coup laisse le roi blanc avancer et le pion va à dame."
+      },
+      {
+       "t": "quiz",
+       "q": "Dans une finale roi + pion contre roi, où doit aller ton roi ?",
+       "choices": [
+        "Derrière son pion",
+        "Devant son pion",
+        "Le plus loin possible"
+       ],
+       "a": 1,
+       "explain": "Le roi ouvre la route au pion. Un roi devant son pion sur la 6e rangée gagne presque toujours."
+      }
+     ],
+     "tg": [
+      "roipion"
+     ]
+    },
+    {
+     "id": "f6",
+     "title": "La règle du carré",
+     "intro": [
+      "Pour savoir si un roi rattrape un pion passé : trace un carré entre le pion et sa case de promotion.",
+      "Si le roi peut entrer dans ce carré (en tenant compte de qui a le trait), il rattrape le pion. Sinon, le pion fait dame."
+     ],
+     "steps": [
+      {
+       "t": "quiz",
+       "fen": "8/8/8/P7/5k2/8/8/K7 b - - 0 1",
+       "q": "Les Noirs ont le trait. Le roi f4 rattrape-t-il le pion a5 ?",
+       "choices": [
+        "Oui",
+        "Non, le pion fait dame"
+       ],
+       "a": 1,
+       "explain": "Le carré du pion a5 va de a5 à d8. Le roi f4 ne peut pas y entrer en un coup : le pion gagne la course."
+      },
+      {
+       "t": "quiz",
+       "fen": "8/8/8/P7/3k4/8/8/K7 b - - 0 1",
+       "q": "Et maintenant, avec le roi en d4 ?",
+       "choices": [
+        "Oui, il le rattrape",
+        "Non, le pion fait dame"
+       ],
+       "a": 0,
+       "explain": "Rc5 ou Rd5 entre dans le carré a5-d8 : le roi arrive à temps."
+      }
+     ],
+     "tg": [
+      "roipion"
+     ]
+    },
+    {
+     "id": "f7",
+     "title": "Finales de tours : le pont de Lucena",
+     "intro": [
+      "Tour + pion contre tour : la position de Lucena se gagne en « construisant un pont » avec ta tour pour abriter ton roi des échecs.",
+      "En défense, retiens la position de Philidor : ta tour garde ta 3e rangée tant que le pion n'avance pas, puis va derrière pour donner des échecs."
+     ],
+     "steps": [
+      {
+       "t": "demo",
+       "fen": "1K6/1P1k4/8/8/8/8/r7/2R5 w - - 0 1",
+       "moves": [
+        "Rd1+",
+        "Ke7",
+        "Rd4",
+        "Ra1",
+        "Kc7",
+        "Rc1+",
+        "Kb6",
+        "Rb1+",
+        "Kc6",
+        "Rc1+",
+        "Kb5",
+        "Rb1+",
+        "Rb4"
+       ],
+       "notes": {
+        "0": "On repousse d'abord le roi noir d'une colonne.",
+        "2": "Le pont ! La tour se place en 4e rangée.",
+        "4": "Le roi sort de sa cachette.",
+        "10": "Le roi s'approche de sa tour…",
+        "12": "…et la tour bloque l'échec : le pion va faire dame."
+       }
+      },
+      {
+       "t": "quiz",
+       "q": "En défense (position de Philidor), où va ta tour au départ ?",
+       "choices": [
+        "Sur ta 3e rangée, pour empêcher le roi adverse d'avancer",
+        "Collée à ton roi",
+        "Tout de suite derrière le pion adverse"
+       ],
+       "a": 0,
+       "explain": "Tant que le pion n'est pas sur ta 3e rangée, ta tour la garde. Quand il avance, elle passe derrière et donne des échecs."
+      }
+     ],
+     "tg": [
+      "tours"
+     ]
+    },
+    {
+     "id": "f8",
+     "title": "Convertir un avantage",
+     "intro": [
+      "Avec du matériel en plus : échange les pièces, garde les pions. Moins il reste de pièces, plus ton avantage compte.",
+      "En finale, active ton roi : c'est une pièce forte quand les dames ont disparu."
+     ],
+     "steps": [
+      {
+       "t": "quiz",
+       "q": "Tu as une pièce de plus au 30e coup. Quel est le plan le plus sûr ?",
+       "choices": [
+        "Échanger les pièces et simplifier",
+        "Éviter tous les échanges",
+        "Attaquer avec tous tes pions"
+       ],
+       "a": 0,
+       "explain": "Chaque échange de pièces rapproche une finale facile à gagner et réduit le contre-jeu."
+      },
+      {
+       "t": "quiz",
+       "q": "Les dames ont été échangées. Que fais-tu de ton roi ?",
+       "choices": [
+        "Il reste caché dans son coin",
+        "Il monte vers le centre",
+        "Il roque"
+       ],
+       "a": 1,
+       "explain": "Sans dame en face, le roi ne risque plus le mat : il devient une pièce d'attaque."
+      }
+     ],
+     "tg": [
+      "convertir"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rapide",
+   "title": "Tes parties de 10 minutes",
+   "lessons": [
+    {
+     "id": "r1",
+     "title": "Gérer ton temps",
+     "intro": [
+      "Budget conseillé : environ 1 minute pour l'ouverture (tu la connais), 6 minutes pour le milieu de jeu, et garde 3 minutes pour la finale.",
+      "Joue vite les coups évidents, prends ton temps quand il y a des échecs, des captures ou des menaces.",
+      "Pas de pré-coups (premoves) au milieu de jeu : c'est la meilleure façon de laisser une pièce en prise."
+     ],
+     "steps": [
+      {
+       "t": "quiz",
+       "q": "Il te reste 1 min 30 au 25e coup. Que fais-tu ?",
+       "choices": [
+        "Simplifier et jouer des coups sûrs",
+        "Calculer une combinaison compliquée",
+        "Lancer une attaque risquée"
+       ],
+       "a": 0,
+       "explain": "Avec peu de temps, la position la plus simple est la meilleure : tu évites les gaffes et tu peux jouer vite."
+      }
+     ],
+     "tg": [
+      "temps"
+     ]
+    },
+    {
+     "id": "r2",
+     "title": "Apprendre de chaque partie",
+     "intro": [
+      "Après chaque partie : ouvre le Bilan de partie sur chess.com et cherche LE moment où l'évaluation a basculé.",
+      "Note en une phrase ce que tu as appris dans l'onglet Aujourd'hui. Colle la partie dans le Coach pour une explication en français."
+     ],
+     "steps": [
+      {
+       "t": "quiz",
+       "q": "Après une défaite, le plus utile c'est…",
+       "choices": [
+        "Relancer une partie tout de suite",
+        "Trouver le coup qui a fait basculer la partie",
+        "Changer d'ouverture"
+       ],
+       "a": 1,
+       "explain": "Une erreur comprise, c'est une erreur que tu ne referas pas. Une revanche énervée, c'est souvent une deuxième défaite."
+      }
+     ],
+     "tg": [
+      "rapide"
+     ]
+    }
+   ]
+  }
+ ],
+ "videos": [
+  {
+   "id": "Gqvvh4nXNNg",
+   "min": 21,
+   "by": "L'école des échecs",
+   "title": "« Échecs, prises, menaces » : la technique de calcul de base",
+   "tg": [
+    "gaffes",
+    "tactique"
+   ],
+   "m": "bases"
+  },
+  {
+   "id": "IC3BMNKU494",
+   "min": 18,
+   "by": "Fan de Blitzstream",
+   "title": "Bloqué à 1000 Elo : Blitzstream résout le problème de tous les débutants",
+   "tg": [
+    "gaffes",
+    "rapide"
+   ],
+   "m": "bases"
+  },
+  {
+   "id": "29gCUbcvU0k",
+   "min": 22,
+   "by": "Julien Song",
+   "title": "Le guide ultime de la tactique pour passer 800 Elo",
+   "tg": [
+    "gaffes",
+    "tactique"
+   ],
+   "m": "tactique"
+  },
+  {
+   "id": "BDcppKDH62c",
+   "min": 23,
+   "by": "Julien Song",
+   "title": "Le guide ultime de la tactique pour débutants",
+   "tg": [
+    "tactique",
+    "fourchette",
+    "clouage",
+    "decouverte"
+   ],
+   "m": "tactique"
+  },
+  {
+   "id": "eGYRLibBNis",
+   "min": 20,
+   "by": "Sylvain Ravot",
+   "title": "La fourchette, avec 14 exercices",
+   "tg": [
+    "fourchette",
+    "tactique"
+   ],
+   "m": "tactique"
+  },
+  {
+   "id": "g3rHCMmMHL0",
+   "min": 16,
+   "by": "Fan de Blitzstream",
+   "title": "Pourquoi apprendre des ouvertures est inutile quand on débute",
+   "tg": [
+    "ouverture"
+   ],
+   "m": "bases"
+  },
+  {
+   "id": "bsUMScMyraY",
+   "min": 22,
+   "by": "Échecs et Marc !",
+   "title": "La dame attaque dès l'ouverture : comment réagir ?",
+   "tg": [
+    "berger",
+    "ouverture"
+   ],
+   "m": "bases"
+  },
+  {
+   "id": "XlsejklUsu8",
+   "min": 22,
+   "by": "Les Cours d'Échecs",
+   "title": "Le contre mortel contre le coup du berger",
+   "tg": [
+    "berger"
+   ],
+   "m": "bases"
+  },
+  {
+   "id": "DV1TrVzK01k",
+   "min": 22,
+   "by": "Blitzstream Facile",
+   "title": "Comprendre les plans de 1.d4 pour les deux couleurs",
+   "tg": [
+    "gd",
+    "noirs-d4",
+    "milieu"
+   ],
+   "m": "gambit-dame"
+  },
+  {
+   "id": "YYELRiXHFFo",
+   "min": 16,
+   "by": "Joachim Mouhamad",
+   "title": "Gambit Dame refusé : partie pédagogique (facile)",
+   "tg": [
+    "gd",
+    "noirs-d4"
+   ],
+   "m": "gambit-dame"
+  },
+  {
+   "id": "T5jvxQf2hC4",
+   "min": 16,
+   "by": "Alexandre Houhou",
+   "title": "5 pièges du Gambit Dame à connaître absolument",
+   "tg": [
+    "gd",
+    "elephant"
+   ],
+   "m": "gambit-dame"
+  },
+  {
+   "id": "PddlHA-jVQE",
+   "min": 26,
+   "by": "Marc Quenehen",
+   "title": "Le terrible piège de l'Éléphant",
+   "tg": [
+    "elephant",
+    "gd"
+   ],
+   "m": "gambit-dame"
+  },
+  {
+   "id": "bycdtvqhrRc",
+   "min": 16,
+   "by": "Massacre à l'ouverture",
+   "title": "Un Gambit Dame extraordinaire (10 pièges)",
+   "tg": [
+    "gd"
+   ],
+   "m": "gambit-dame"
+  },
+  {
+   "id": "1fVq2w0_fNY",
+   "min": 16,
+   "by": "Blitzstream Facile",
+   "title": "Comprendre les enjeux du Gambit Dame accepté",
+   "tg": [
+    "gda",
+    "gd"
+   ],
+   "m": "gambit-dame"
+  },
+  {
+   "id": "rtYxh1Yw27o",
+   "min": 16,
+   "by": "Marc Quenehen",
+   "title": "Gambit Dame accepté : ce 1600 Elo veut tout manger",
+   "tg": [
+    "gda"
+   ],
+   "m": "gambit-dame"
+  },
+  {
+   "id": "ratDsXTdzt8",
+   "min": 20,
+   "by": "Dragonnier Alpin",
+   "title": "Maîtriser la Slave : la variante d'échange",
+   "tg": [
+    "slave"
+   ],
+   "m": "gambit-dame"
+  },
+  {
+   "id": "6mrTlDIFk68",
+   "min": 19,
+   "by": "Marc Quenehen",
+   "title": "Il me joue un contre-gambit dès le 2e coup ! (Albin)",
+   "tg": [
+    "albin"
+   ],
+   "m": "gambit-dame"
+  },
+  {
+   "id": "ffTsjRcHKb8",
+   "min": 25,
+   "by": "Marc Quenehen",
+   "title": "Contre-gambit Albin : partie pédagogique",
+   "tg": [
+    "albin"
+   ],
+   "m": "gambit-dame"
+  },
+  {
+   "id": "Q72A-RtPOBY",
+   "min": 19,
+   "by": "Échecs et Raph",
+   "title": "L'attaque de minorité, une stratégie à connaître",
+   "tg": [
+    "minorite",
+    "gd",
+    "milieu"
+   ],
+   "m": "gambit-dame"
+  },
+  {
+   "id": "VUz4towUvDE",
+   "min": 22,
+   "by": "Marc Quenehen",
+   "title": "Gambit Evans : test en direct contre un 1500 Elo",
+   "tg": [
+    "evans",
+    "gambit"
+   ],
+   "m": "gambits"
+  },
+  {
+   "id": "RRCgWpBeq-g",
+   "min": 17,
+   "by": "Luc Pitallier",
+   "title": "Découvrez le Gambit Evans de la partie italienne",
+   "tg": [
+    "evans",
+    "italienne"
+   ],
+   "m": "gambits"
+  },
+  {
+   "id": "xjMYoxjqgms",
+   "min": 20,
+   "by": "Marc Quenehen",
+   "title": "Gambit écossais : partie pédagogique",
+   "tg": [
+    "ecossais",
+    "gambit"
+   ],
+   "m": "gambits"
+  },
+  {
+   "id": "LEb3n5ZVJew",
+   "min": 21,
+   "by": "Le club d'échecs de Julien Song",
+   "title": "Le Gambit écossais : l'ouverture pour passer 1200 Elo",
+   "tg": [
+    "ecossais",
+    "gambit"
+   ],
+   "m": "gambits"
+  },
+  {
+   "id": "iAhAd87MXfM",
+   "min": 21,
+   "by": "Marc Quenehen",
+   "title": "Gambit Morra contre un 1700 Elo",
+   "tg": [
+    "morra",
+    "sicilienne"
+   ],
+   "m": "gambits"
+  },
+  {
+   "id": "IWWURP-7wFo",
+   "min": 19,
+   "by": "Julien Song",
+   "title": "Pourquoi passer de l'Italienne à l'Espagnole",
+   "tg": [
+    "italienne",
+    "espagnole"
+   ],
+   "m": "gambits"
+  },
+  {
+   "id": "eu6M25QuU7Q",
+   "min": 23,
+   "by": "Blitzstream",
+   "title": "Une ouverture très facile contre 1.e4 pour débutants",
+   "tg": [
+    "noirs-e4"
+   ],
+   "m": "noirs"
+  },
+  {
+   "id": "qlQay5QqNDI",
+   "min": 21,
+   "by": "Échecs pour Tous",
+   "title": "La meilleure ouverture contre 1.e4 : chaque coup est un piège",
+   "tg": [
+    "noirs-e4"
+   ],
+   "m": "noirs"
+  },
+  {
+   "id": "1t64j6j23mM",
+   "min": 20,
+   "by": "Julien Song",
+   "title": "Le système facile à apprendre avec les Noirs",
+   "tg": [
+    "noirs-e4",
+    "noirs-d4"
+   ],
+   "m": "noirs"
+  },
+  {
+   "id": "ZN28phNBF_c",
+   "min": 16,
+   "by": "Blitzstream Facile",
+   "title": "L'attaque Fegatello décryptée coup par coup",
+   "tg": [
+    "deuxcav",
+    "italienne"
+   ],
+   "m": "noirs"
+  },
+  {
+   "id": "IB0zjNW5Tjw",
+   "min": 20,
+   "by": "Chess Trainer 2000",
+   "title": "Les pièges de la défense des deux cavaliers",
+   "tg": [
+    "deuxcav",
+    "noirs-e4"
+   ],
+   "m": "noirs"
+  },
+  {
+   "id": "-m_oNZnQoYI",
+   "min": 21,
+   "by": "Kevin Terrieux",
+   "title": "Comment jouer contre le Gambit Dame ?",
+   "tg": [
+    "noirs-d4"
+   ],
+   "m": "noirs"
+  },
+  {
+   "id": "kEvwHEmZD8Y",
+   "min": 15,
+   "by": "Julien Song",
+   "title": "Le système facile à apprendre avec les Blancs",
+   "tg": [
+    "ouverture"
+   ],
+   "m": "bases"
+  },
+  {
+   "id": "di-o7lnPFoU",
+   "min": 17,
+   "by": "Fou d'écheQC",
+   "title": "Pourquoi le Système de Londres est parfait pour débuter",
+   "tg": [
+    "londres"
+   ],
+   "m": "bases"
+  },
+  {
+   "id": "aYeuwSKS1u4",
+   "min": 18,
+   "by": "Blitzstream Facile",
+   "title": "Tu joues le Londres ? Tu dois connaître cette finale",
+   "tg": [
+    "londres",
+    "convertir"
+   ],
+   "m": "bases"
+  },
+  {
+   "id": "HJ7CQLEAxcc",
+   "min": 27,
+   "by": "Marc Quenehen",
+   "title": "Système de Londres : partie pédagogique",
+   "tg": [
+    "londres"
+   ],
+   "m": "bases"
+  },
+  {
+   "id": "e8st9hqCIJo",
+   "min": 19,
+   "by": "Blitzstream",
+   "title": "La meilleure réponse contre le Système de Londres",
+   "tg": [
+    "londres-n",
+    "noirs-d4"
+   ],
+   "m": "noirs"
+  },
+  {
+   "id": "UQc4FcgXlRk",
+   "min": 19,
+   "by": "Marc Quenehen",
+   "title": "Progressez dans la défense sicilienne",
+   "tg": [
+    "sicilienne"
+   ],
+   "m": "noirs"
+  },
+  {
+   "id": "mQMLUw4EM9w",
+   "min": 17,
+   "by": "Joachim Mouhamad",
+   "title": "La Sicilienne que je recommande à 100 %",
+   "tg": [
+    "sicilienne"
+   ],
+   "m": "noirs"
+  },
+  {
+   "id": "oWK5jiaHHWc",
+   "min": 18,
+   "by": "Blitzstream",
+   "title": "Apprendre à jouer contre la Sicilienne : l'Alapine",
+   "tg": [
+    "sicilienne-b"
+   ],
+   "m": "gambits"
+  },
+  {
+   "id": "pD4D1po5fe8",
+   "min": 24,
+   "by": "Julien Song",
+   "title": "La défense Caro-Kann : partie pédagogique",
+   "tg": [
+    "caro"
+   ],
+   "m": "noirs"
+  },
+  {
+   "id": "1JaaBaFNhHk",
+   "min": 23,
+   "by": "CrazyBishops",
+   "title": "Partie commentée de 10 min avec la Caro-Kann",
+   "tg": [
+    "caro",
+    "rapide"
+   ],
+   "m": "rapide"
+  },
+  {
+   "id": "l-eXCQz7Mgs",
+   "min": 15,
+   "by": "Julien Song",
+   "title": "Défense scandinave : partie pédagogique",
+   "tg": [
+    "scandi"
+   ],
+   "m": "noirs"
+  },
+  {
+   "id": "jwOn3i9WxsM",
+   "min": 18,
+   "by": "Blitzstream",
+   "title": "Révolution dans la Scandinave",
+   "tg": [
+    "scandi"
+   ],
+   "m": "noirs"
+  },
+  {
+   "id": "gAohAVPV0aU",
+   "min": 16,
+   "by": "Échecs et Marc !",
+   "title": "À l'assaut de la défense scandinave",
+   "tg": [
+    "scandi-b"
+   ],
+   "m": "gambits"
+  },
+  {
+   "id": "-ZXGIlFdrVk",
+   "min": 17,
+   "by": "Blitzstream",
+   "title": "Les enjeux de la défense française",
+   "tg": [
+    "francaise"
+   ],
+   "m": "noirs"
+  },
+  {
+   "id": "sfQCQZ9Birc",
+   "min": 19,
+   "by": "Marc Quenehen",
+   "title": "La variante d'avance de la défense française",
+   "tg": [
+    "francaise"
+   ],
+   "m": "noirs"
+  },
+  {
+   "id": "plrzXPAGPyo",
+   "min": 23,
+   "by": "Julien Song",
+   "title": "L'ouverture espagnole : partie pédagogique",
+   "tg": [
+    "espagnole"
+   ],
+   "m": "gambits"
+  },
+  {
+   "id": "fi0fT2Wo1_0",
+   "min": 16,
+   "by": "Blitzstream Facile",
+   "title": "Les clés pour comprendre l'Espagnole",
+   "tg": [
+    "espagnole"
+   ],
+   "m": "gambits"
+  },
+  {
+   "id": "hyq0fnpCl68",
+   "min": 17,
+   "by": "Julien Song",
+   "title": "La Viennoise a encore frappé !",
+   "tg": [
+    "viennoise"
+   ],
+   "m": "gambits"
+  },
+  {
+   "id": "nOw5EqpyUyY",
+   "min": 17,
+   "by": "Marc Quenehen",
+   "title": "Comment riposter à l'ouverture viennoise",
+   "tg": [
+    "viennoise"
+   ],
+   "m": "noirs"
+  },
+  {
+   "id": "UqokzhZkFMs",
+   "min": 17,
+   "by": "Julien Song",
+   "title": "Les 10 échecs et mat à connaître pour atteindre 1000 Elo",
+   "tg": [
+    "mat",
+    "couloir",
+    "etouffee"
+   ],
+   "m": "finir"
+  },
+  {
+   "id": "SlF6OAMZo94",
+   "min": 15,
+   "by": "Marc Quenehen",
+   "title": "Comment faire échec et mat",
+   "tg": [
+    "mat",
+    "mat-piece"
+   ],
+   "m": "finir"
+  },
+  {
+   "id": "mh3e2XcYxcQ",
+   "min": 25,
+   "by": "imineo Échecs",
+   "title": "Les mats élémentaires (dame, tour)",
+   "tg": [
+    "mat-piece",
+    "mat"
+   ],
+   "m": "finir"
+  },
+  {
+   "id": "3ZUU8s814BQ",
+   "min": 20,
+   "by": "Marc Quenehen",
+   "title": "Cavalier tueur : les mats sournois de l'ouverture",
+   "tg": [
+    "etouffee",
+    "mat"
+   ],
+   "m": "finir"
+  },
+  {
+   "id": "XKX-oPnmxzs",
+   "min": 26,
+   "by": "Apprendre les échecs",
+   "title": "Exercices sur le mat à l'étouffée",
+   "tg": [
+    "etouffee"
+   ],
+   "m": "finir"
+  },
+  {
+   "id": "KOSw1Zs9zQ8",
+   "min": 22,
+   "by": "64 cases",
+   "title": "Roi et pion contre roi : les bases",
+   "tg": [
+    "roipion"
+   ],
+   "m": "finir"
+  },
+  {
+   "id": "phwclLKHTzM",
+   "min": 18,
+   "by": "Sylvain Ravot",
+   "title": "Finales de tours : le pont de Lucena",
+   "tg": [
+    "tours"
+   ],
+   "m": "finir"
+  },
+  {
+   "id": "dUTr42t60lo",
+   "min": 24,
+   "by": "Nox",
+   "title": "Comprendre les finales de tours, c'est facile",
+   "tg": [
+    "tours"
+   ],
+   "m": "finir"
+  },
+  {
+   "id": "RDqkUH40nQA",
+   "min": 27,
+   "by": "Échecs et Marc !",
+   "title": "Arrête de perdre tes finales : 17 techniques gagnantes",
+   "tg": [
+    "convertir",
+    "roipion",
+    "tours"
+   ],
+   "m": "finir"
+  },
+  {
+   "id": "a3BrTTkLAz4",
+   "min": 18,
+   "by": "Échecs pour Tous",
+   "title": "Battre n'importe qui est facile si tu apprends ça",
+   "tg": [
+    "milieu"
+   ],
+   "m": "bases"
+  },
+  {
+   "id": "Yh6R8RQg_68",
+   "min": 17,
+   "by": "Échecs pour Tous",
+   "title": "Plus jamais en crise de temps : 4 règles pour gérer ta pendule",
+   "tg": [
+    "temps"
+   ],
+   "m": "rapide"
+  },
+  {
+   "id": "RVpqQ03X8gE",
+   "min": 18,
+   "by": "Julien Song",
+   "title": "Je joue contre des 800-1000 et j'explique tous mes coups",
+   "tg": [
+    "rapide",
+    "gaffes"
+   ],
+   "m": "rapide"
+  },
+  {
+   "id": "bKXtEe6SQTY",
+   "min": 21,
+   "by": "Joachim Mouhamad Facile",
+   "title": "Les meilleurs conseils pour bien débuter (speedrun)",
+   "tg": [
+    "rapide",
+    "gaffes"
+   ],
+   "m": "rapide"
+  },
+  {
+   "id": "SxIUmdqQ-UA",
+   "min": 27,
+   "by": "Joachim Mouhamad Facile",
+   "title": "500 Elo ? Cette vidéo est pour toi",
+   "tg": [
+    "rapide",
+    "gaffes"
+   ],
+   "m": "rapide"
+  },
+  {
+   "id": "pt8YhS4q998",
+   "min": 16,
+   "by": "Julien Song",
+   "title": "Les 14 principes positionnels à connaître",
+   "tg": [
+    "milieu"
+   ],
+   "m": "gambit-dame"
+  },
+  {
+   "id": "ECa2tPgGtbg",
+   "min": 18,
+   "by": "Julien Song",
+   "title": "Les 2 méthodes pour bien jouer tes pièces",
+   "tg": [
+    "milieu"
+   ],
+   "m": "bases"
+  },
+  {
+   "id": "LA80FciAGNU",
+   "min": 26,
+   "by": "Marc Quenehen",
+   "title": "La stratégie simple qui fait gagner les parties",
+   "tg": [
+    "milieu"
+   ],
+   "m": "bases"
+  },
+  {
+   "id": "xbcS7TUvc2o",
+   "min": 22,
+   "by": "Skybloues",
+   "title": "Comment mener une attaque sur le roi adverse ?",
+   "tg": [
+    "attaque"
+   ],
+   "m": "tactique"
+  },
+  {
+   "id": "QHGmyYhjTYo",
+   "min": 16,
+   "by": "ADN Échecs",
+   "title": "Attaquer un roi resté au centre",
+   "tg": [
+    "attaque"
+   ],
+   "m": "tactique"
+  }
+ ]
+}
